@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore todos os artigos do Vida Intencional. Pesquise por assunto, categoria ou tempo de leitura.">
-  <title>Todos os artigos | Vida Intencional</title>
+  <meta name="description" content="Explore todos os posts do Vida Intencional. Pesquise por assunto, categoria ou tempo de leitura.">
+  <title>Todos os posts | Vida Intencional</title>
   <link rel="icon" href="/img/lotus-cafe.svg">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin>
@@ -23,9 +23,9 @@
     <button id="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu de navegação"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#menu"/></svg><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button>
     <nav id="nav" aria-label="Navegação principal">
       <a href="/">Início</a>
-      <a href="/artigos" aria-current="page">Artigos</a>
+      <a href="/artigos" aria-current="page">Posts</a>
       <a href="/#categorias">Categorias</a>
-      <a href="/#sobre">Sobre</a>
+      <a href="/sobre.html">Sobre</a>
       <a href="/#artigos">Destaques</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -35,20 +35,20 @@
 <main id="principal">
   <section class="archive-banner" aria-labelledby="archive-title">
     <div class="wrap">
-      <h1 id="archive-title">Todos os <em>Artigos</em></h1>
+      <h1 id="archive-title">Todos os <em>Posts</em></h1>
       <form id="search-form" role="search" action="/artigos">
         <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#search"/></svg>
-        <label class="sr-only" for="search">Pesquisar artigos</label>
+        <label class="sr-only" for="search">Pesquisar posts</label>
         <input type="search" name="q" id="search" placeholder="Buscar por assunto" maxlength="120" autocomplete="off">
         <button type="submit" class="button">Buscar</button>
       </form>
     </div>
   </section>
-  <section class="wrap library" aria-label="Acervo de artigos">
+  <section class="wrap library" aria-label="Acervo de posts">
     <div class="category-filters" role="group" aria-label="Filtrar por categoria" id="categories"></div>
     <div class="archive-tools">
       <div class="result-count">
-        <h2 id="results" role="status" aria-live="polite">Carregando artigos…</h2>
+        <h2 id="results" role="status" aria-live="polite">Carregando posts…</h2>
         <button type="button" class="reset" id="clear" hidden>Limpar filtros <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button>
       </div>
       <div class="choices">
@@ -81,7 +81,7 @@
   <section id="newsletter" class="newsletter">
     <div class="wrap newsletter-inner">
       <h2><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>Fique por dentro<br>das novidades</h2>
-      <p>Receba novos artigos, dicas exclusivas e conteúdos especiais no seu e-mail.</p>
+      <p>Receba novos posts, dicas exclusivas e conteúdos especiais no seu e-mail.</p>
       <button class="button light" data-subscribe>Assinar Newsletter <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
     </div>
   </section>
@@ -101,9 +101,9 @@
     </div>
     <div><strong>Links rápidos</strong>
       <a href="/">Início</a>
-      <a href="/artigos">Artigos</a>
+      <a href="/artigos">Posts</a>
       <a href="/#categorias">Categorias</a>
-      <a href="/#sobre">Sobre</a>
+      <a href="/sobre.html">Sobre</a>
       <a href="/#artigos">Destaques</a>
       <a href="#contato">Contato</a>
     </div>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Izabelle Raiol | Vida Intencional</title>
+  <link rel="icon" href="/img/lotus-cafe.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-italic.woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/proposta.css">
+  <link rel="stylesheet" href="/sobre.css">
+  <script type="module">import { initLayout } from "/blog-ui.js"; initLayout();</script>
+</head>
+<body class="article-page">
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Vida Intencional Blog"><img src="/img/lotus-cafe.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
+    <button id="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu de navegação"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#menu"/></svg><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button>
+    <nav id="nav" aria-label="Navegação principal">
+      <a href="/">Início</a>
+      <a href="/artigos">Posts</a>
+      <a href="/#categorias">Categorias</a>
+      <a href="/sobre.html" aria-current="page">Sobre</a>
+      <a href="/#artigos">Destaques</a>
+      <a href="#redes">Contato</a>
+    </nav>
+    <button class="button header-cta" data-subscribe><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg><span>Assine a Newsletter</span></button>
+  </div>
+</header>
+<main id="principal">
+  <section class="cover author-cover" aria-labelledby="author">
+    <div class="wrap">
+      <img class="author-portrait" src="/img/retrato.webp" alt="Retrato ilustrativo da autora" fetchpriority="high" width="880" height="1320">
+      <div class="cover-copy">
+        <span class="eyebrow">Olá, eu sou</span>
+        <h1 id="author">Izabelle <em>Raiol</em></h1>
+        <p>Advogada, professora e autora do blog Vida Intencional.</p>
+        <div class="actions">
+          <a class="button" href="#historia">Minha história <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#down"/></svg></a>
+          <a class="button outline" href="#curriculo">Currículo <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bio wrap" id="historia">
+    <img src="/img/diario.webp" alt="Diário aberto ao lado de uma xícara de café e flores" loading="lazy">
+    <div>
+      <span class="eyebrow">Sobre mim</span>
+      <h2>Um pouco da <em>minha história</em></h2>
+      <p>Sou gaúcha, nascida em Encantado. Cresci entre Piratini e Pelotas e continuo morando no Rio Grande do Sul. Sou católica, casada e mãe de cinco filhos.</p>
+      <p>Fui bailarina e ainda gosto de ouvir de tudo um pouco, de música erudita a rock clássico. Entre as coisas que mais aprecio está uma boa conversa com amigos ao redor da mesa.</p>
+      <p>Em 2007, criei o Femina para escrever sobre moda, modéstia e elegância. Aqui no Vida Intencional, a conversa se estende à família, ao trabalho e às escolhas que fazemos todos os dias.</p>
+    </div>
+  </section>
+  <section class="quotes" id="citacoes" aria-label="Citações" aria-roledescription="carrossel">
+    <div class="wrap">
+      <div class="quote-list" aria-live="polite" aria-atomic="true">
+        <figure>
+          <blockquote>“Tudo vale a pena<br>Se a alma não é pequena.”</blockquote>
+          <figcaption>Fernando Pessoa</figcaption>
+        </figure>
+        <figure aria-hidden="true">
+          <blockquote>“Amor é fogo que arde sem se ver”</blockquote>
+          <figcaption>Luís de Camões</figcaption>
+        </figure>
+        <figure aria-hidden="true">
+          <blockquote>“Ser poeta é ser mais alto, é ser maior<br>Do que os homens!”</blockquote>
+          <figcaption>Florbela Espanca</figcaption>
+        </figure>
+      </div>
+      <div class="quote-controls">
+        <button type="button" aria-label="Citação anterior"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+        <span>1 / 3</span>
+        <button type="button" aria-label="Próxima citação"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="/citacoes.js"></script>
+  <section class="resume wrap" id="curriculo">
+    <div>
+      <span class="eyebrow">Currículo</span>
+      <h2>Experiência <em>profissional</em></h2>
+    </div>
+    <div class="experience">
+      <div><h3>Advocacia e docência</h3><p>Sou advogada e professora no Rio Grande do Sul.</p></div>
+      <div><h3>Escrita e produção de conteúdo</h3><p>Sou criadora do Femina e autora do Vida Intencional. Escrevo sobre estilo, bem-estar e vida cotidiana.</p></div>
+      <div><h3>Palestras e entrevistas</h3><p>Ministrei palestras no Rio Grande do Sul sobre moda, imagem e identidade feminina. Também conversei sobre moda e modéstia em entrevista à Rádio Nova Aliança, de Brasília.</p></div>
+    </div>
+  </section>
+  <section class="profile wrap" id="redes">
+    <div>
+      <span class="eyebrow">Contato</span>
+      <h2>Vamos <em>conversar?</em></h2>
+      <a class="profile-email" href="mailto:aline@blogfemina.com"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>aline@blogfemina.com</a>
+    </div>
+    <div>
+      <h3>Siga-me nas redes sociais</h3>
+      <div class="networks">
+        <a href="https://www.instagram.com/aline.brodbeck" target="_blank" rel="noopener noreferrer">Instagram<svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+        <a href="https://www.facebook.com/femina.moda.elegancia/" target="_blank" rel="noopener noreferrer">Facebook<svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+        <a href="https://twitter.com/alinebrodbeck" target="_blank" rel="noopener noreferrer">Twitter<svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+        <a href="https://www.bloglovin.com/blogs/femina-modestia-e-elegancia-12426685" target="_blank" rel="noopener noreferrer">Bloglovin<svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+        <a href="https://br.pinterest.com/alinebrodbeck/" target="_blank" rel="noopener noreferrer">Pinterest<svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+        <a href="https://www.youtube.com/user/canalfemina/videos" target="_blank" rel="noopener noreferrer">YouTube<svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section id="newsletter" class="newsletter">
+    <div class="wrap newsletter-inner">
+      <h2><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>Fique por dentro<br>das novidades</h2>
+      <p>Receba novos posts, dicas exclusivas e conteúdos especiais no seu e-mail.</p>
+      <button class="button light" data-subscribe>Assinar Newsletter <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+    </div>
+  </section>
+  <div class="photo-strip" aria-hidden="true">
+    <img src="/img/cafe.webp" alt="" loading="lazy">
+    <img src="/img/trilha.webp" alt="" loading="lazy">
+    <img src="/img/flores.webp" alt="" loading="lazy">
+    <img src="/img/diario.webp" alt="" loading="lazy">
+    <img src="/img/vale.webp" alt="" loading="lazy">
+    <img src="/img/respiro.webp" alt="" loading="lazy">
+  </div>
+</main>
+<footer id="contato">
+  <div class="wrap footer-inner">
+    <div><a class="brand" href="/" aria-label="Vida Intencional Blog"><img src="/img/lotus-cafe.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
+      <p>Reflexões, ideias e orientações práticas para uma vida mais leve, equilibrada e com propósito.</p>
+    </div>
+    <div><strong>Links rápidos</strong>
+      <a href="/">Início</a>
+      <a href="/artigos">Posts</a>
+      <a href="/#categorias">Categorias</a>
+      <a href="/sobre.html" aria-current="page">Sobre</a>
+      <a href="/#artigos">Destaques</a>
+      <a href="#redes">Contato</a>
+    </div>
+    <div id="footer-categories"><strong>Categorias</strong></div>
+    <div><strong>Contato</strong>
+      <a class="email" href="mailto:contato@vidaintencional.com.br"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>contato@vidaintencional.com.br</a>
+      <a href="/#duvidas">Perguntas frequentes</a>
+      <a href="/admin">Painel editorial</a>
+    </div>
+  </div>
+  <div class="copyright">© <span id="year"></span> Vida Intencional. Todos os direitos reservados.</div>
+</footer>
+<dialog id="signup" aria-labelledby="signup-title">
+  <form method="dialog"><button aria-label="Fechar" class="close"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button></form>
+  <img src="/img/lotus-cafe.svg" alt="" width="48" height="43">
+  <h2 id="signup-title">Assine a <em>newsletter</em></h2>
+  <p>Cadastre seu e-mail para receber as novidades do Vida Intencional.</p>
+  <form id="subscribe">
+    <label class="sr-only" for="email">Seu e-mail</label>
+    <input type="email" id="email" name="email" placeholder="Seu e-mail" autocomplete="email" required maxlength="254">
+    <button class="button" type="submit">Assinar Newsletter <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+    <p role="status" id="subscribe-status"></p>
+  </form>
+</dialog>
+</body>
+</html>

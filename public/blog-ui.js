@@ -42,8 +42,8 @@ function articleCard(post) {
   const image = cover(post);
   image.loading = 'lazy';
   const body = element('div', 'article-body');
-  const read = link('Ler artigo', '/artigos/' + encodeURIComponent(post.id), 'read');
-  read.setAttribute('aria-label', 'Ler artigo: ' + post.title);
+  const read = link('Ler post', '/artigos/' + encodeURIComponent(post.id), 'read');
+  read.setAttribute('aria-label', 'Ler post: ' + post.title);
   read.append(icon('arrow'));
   const meta = element('p', 'meta');
   const published = element('time', '', publicationDate(post));

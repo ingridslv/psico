@@ -35,6 +35,7 @@ createServer(async (req, res) => {
     if (path === '/api/blog') return await handler(req, res);
     const routes = new Map([
       ['/', '/index.html'], ['/admin', '/admin.html'],
+      ['/sobre', '/sobre.html'], ['/sobre/', '/sobre.html'],
       ['/artigos', '/artigos.html'], ['/artigos/', '/artigos.html']
     ]);
     const file = routes.get(path) ?? (/^\/artigos\/[^/]+$/.test(path) ? '/artigo.html' : path);

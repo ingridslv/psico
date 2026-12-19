@@ -69,14 +69,14 @@ function showResults() {
     (!duration.value || durations[duration.value](post.minutes))
   );
   if (order.value) visible.sort(sorts[order.value]);
-  count.textContent = visible.length === 1 ? '1 artigo' : visible.length + ' artigos';
+  count.textContent = visible.length === 1 ? '1 post' : visible.length + ' posts';
   list.replaceChildren(...visible.map(articleCard));
   empty.hidden = true;
   if (!visible.length) {
     if (!posts.length && !previousSearch) {
-      message('Ainda não há artigos publicados', 'Volte em breve para conferir as primeiras leituras.');
+      message('Ainda não há posts publicados', 'Volte em breve para conferir as primeiras leituras.');
     } else {
-      message('Nenhum artigo encontrado', 'Experimente outra palavra ou remova os filtros selecionados.', 'Ver todos os artigos', reset);
+      message('Nenhum post encontrado', 'Experimente outra palavra ou remova os filtros selecionados.', 'Ver todos os posts', reset);
     }
   }
 }
@@ -107,7 +107,7 @@ async function update(delay = 0) {
   }
   controller = new AbortController();
   const { signal } = controller;
-  count.textContent = 'Buscando artigos…';
+  count.textContent = 'Buscando posts…';
   empty.hidden = true;
   list.setAttribute('aria-busy', 'true');
   try {
@@ -119,8 +119,8 @@ async function update(delay = 0) {
   } catch {
     if (signal.aborted) return;
     list.replaceChildren();
-    count.textContent = 'Artigos indisponíveis';
-    message('Não foi possível carregar os artigos', 'Confira sua conexão e tente novamente.', 'Tentar novamente', () => update());
+    count.textContent = 'Posts indisponíveis';
+    message('Não foi possível carregar os posts', 'Confira sua conexão e tente novamente.', 'Tentar novamente', () => update());
   } finally {
     if (!signal.aborted) list.removeAttribute('aria-busy');
   }

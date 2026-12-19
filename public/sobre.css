@@ -1,0 +1,52 @@
+.author-cover{background:linear-gradient(90deg,#20160fee,#32211488 55%,#20130840),url('/img/escritorio-nogueira.webp') center/cover;overflow:hidden}
+.author-cover .wrap{position:relative;min-height:clamp(490px,37vw,660px)}
+.author-portrait{position:absolute;bottom:0;right:4%;height:96%;width:45%;object-fit:contain;object-position:center bottom}
+.author-cover h1{font-size:clamp(3rem,5.3vw,5rem)}
+.bio,.resume,.profile{padding-block:var(--section-gap);display:grid;grid-template-columns:40% 1fr;gap:8%}
+.bio{align-items:center}
+.bio img{width:100%;height:100%;max-height:480px;object-fit:cover;border-radius:12px}
+.bio h2,.resume h2,.profile h2{margin:.3em 0 .5em}
+.bio p,.resume p{line-height:1.65;color:var(--muted)}
+.bio p+p{margin-top:1rem}
+.resume h2 em{display:block}
+.experience>div+div{margin-top:1.6rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.experience h3,.profile h3{font:400 clamp(1.75rem,2.2vw,2rem)/1.14 var(--serif);letter-spacing:-.015em;margin-bottom:.55em}
+.profile{border-top:1px solid var(--line)}
+.profile-email{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;color:var(--walnut);font-weight:600;font-size:clamp(.85rem,2vw,1rem)}
+.profile-email:hover{text-decoration:underline}
+.networks{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2rem}
+.networks a{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:.85rem 0;font-size:.95rem;font-weight:550}
+.networks .icon{color:var(--caramel);width:1.15rem;transform:rotate(-45deg)}
+.networks a:hover{color:var(--caramel);text-decoration:underline}
+
+@media(max-width:900px){
+  .bio,.resume,.profile{grid-template-columns:1fr;gap:2rem;max-width:640px}
+  .bio img{height:auto;aspect-ratio:16/10}
+  .resume h2 em{display:inline}
+  .resume h2{margin-bottom:0}
+}
+@media(max-width:767px){
+  .author-cover{background:var(--coffee)}
+  .author-cover::before{content:"";position:absolute;inset:0 0 auto;height:var(--photo-height);background:linear-gradient(#261b1233,#261b1266),url('/img/escritorio-nogueira.webp') center/cover}
+  .author-cover::after{display:none}
+  .author-cover .wrap{min-height:0}
+  .author-portrait{top:1rem;right:0;width:100%;height:calc(var(--photo-height) - 1rem);mask-image:linear-gradient(black 70%,transparent)}
+  .author-cover .cover-copy{position:relative}
+  .author-cover h1{font-size:clamp(2.2rem,11vw,3.9rem)}
+  .author-cover .actions{flex-wrap:wrap;gap:1rem}
+  .networks{column-gap:1.2rem}
+}
+
+.quotes{background:linear-gradient(95deg,#211609a8,#24180ed9 52%,#23170fa6),url('/img/leituras.webp') center/cover var(--coffee);color:white}
+.quotes .wrap{max-width:900px;text-align:center;padding-block:var(--section-gap)}
+.quote-list{display:grid}
+.quote-list figure{grid-area:1/1;display:flex;flex-direction:column;justify-content:flex-end;margin:0;transition:opacity .35s}
+.quote-list blockquote{margin:auto 0;font:italic 400 clamp(2rem,3.2vw,3.2rem)/1.14 var(--serif);text-wrap:balance}
+.quote-list figcaption{margin-top:1.5rem;font-size:1rem;color:var(--sand);letter-spacing:.05em}
+.quote-list [aria-hidden=true]{opacity:0;visibility:hidden}
+.quote-controls{display:flex;justify-content:center;gap:1rem;align-items:center;margin-top:1.5rem;font-size:.84rem}
+.quote-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff80;border-radius:50%}
+.quote-controls button:hover,.quote-controls button:focus-visible{background:white;color:var(--coffee)}
+.quote-controls button:first-child svg{transform:rotate(180deg)}
+.quotes :focus-visible{outline-color:white}
+@media(prefers-reduced-motion:reduce){.quote-list figure{transition:none}}

@@ -13,7 +13,7 @@ for (const {id, title} of categories) editor.elements.category.add(new Option(ti
 function edit(post) {
   editor.reset();
   editing = post?.id;
-  document.querySelector('#editor-title').textContent = post ? 'Editar artigo' : 'Novo artigo';
+  document.querySelector('#editor-title').textContent = post ? 'Editar post' : 'Novo post';
   deleteButton.hidden = !post;
   if (post) {
     for (const field of ['title','category','excerpt','image','content','status']) editor.elements[field].value = post[field];
@@ -30,7 +30,7 @@ async function refresh() {
     document.querySelector('#metrics').textContent = `${published} publicados · ${posts.length - published} rascunhos · ${subscribers.length} inscritos`;
     const list = document.querySelector('#post-list');
     list.replaceChildren();
-    if (!posts.length) list.append(element('p', '', 'Nenhum artigo cadastrado.'));
+    if (!posts.length) list.append(element('p', '', 'Nenhum post cadastrado.'));
     for (const post of posts) {
       const row = element('div', 'post-row');
       const info = element('div');
@@ -93,7 +93,7 @@ editor.addEventListener('submit', async event => {
   button.disabled = deleteButton.disabled = true;
   try {
     await api('save', { ...data, id: editing, featured: editor.elements.featured.checked });
-    status.textContent = 'Artigo salvo.';
+    status.textContent = 'Post salvo.';
     edit();
     await refresh();
   } catch (error) {
@@ -105,11 +105,11 @@ editor.addEventListener('submit', async event => {
 });
 
 deleteButton.addEventListener('click', async () => {
-  if (!editing || !confirm('Excluir este artigo permanentemente?')) return;
+  if (!editing || !confirm('Excluir este post permanentemente?')) return;
   deleteButton.disabled = true;
   try {
     await api('delete', { id: editing });
-    status.textContent = 'Artigo excluído.';
+    status.textContent = 'Post excluído.';
     edit();
     await refresh();
   } catch (error) {

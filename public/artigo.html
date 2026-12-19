@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Artigo | Vida Intencional</title>
+  <title>Post | Vida Intencional</title>
   <link rel="icon" href="/img/lotus-cafe.svg">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin>
@@ -20,9 +20,9 @@
     <button id="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu de navegação"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#menu"/></svg><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button>
     <nav id="nav" aria-label="Navegação principal">
       <a href="/">Início</a>
-      <a href="/artigos" aria-current="location">Artigos</a>
+      <a href="/artigos" aria-current="location">Posts</a>
       <a href="/#categorias">Categorias</a>
-      <a href="/#sobre">Sobre</a>
+      <a href="/sobre.html">Sobre</a>
       <a href="/#artigos">Destaques</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -30,14 +30,35 @@
   </div>
 </header>
 <main id="principal">
-  <div class="reading wrap">
-    <a href="/artigos" id="back-to-articles"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg>Voltar aos artigos</a>
-    <article id="article-page"><p role="status">Carregando artigo…</p></article>
+  <div class="post-layout wrap">
+    <a href="/artigos" id="back-to-articles"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg>Voltar aos posts</a>
+    <aside aria-label="Filtros de posts">
+      <details class="post-filters" open>
+        <summary>Filtros</summary>
+        <form action="/artigos" method="get">
+          <label>Pesquisa<input type="search" name="q" placeholder="Buscar por assunto" maxlength="120"></label>
+          <label>Categoria<select name="categoria"><option value="">Todas</option></select></label>
+          <label>Tempo de leitura<select name="tempo">
+            <option value="">Qualquer duração</option>
+            <option value="curta">Até 5 min</option>
+            <option value="media">6 a 10 min</option>
+            <option value="longa">Mais de 10 min</option>
+          </select></label>
+          <button class="button" type="submit">Filtrar posts <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+        </form>
+      </details>
+    </aside>
+    <article class="reading" id="article-page"><p role="status">Carregando post…</p></article>
+    <aside class="other-posts" aria-labelledby="other-title">
+      <h2 id="other-title">Outros <em>posts</em></h2>
+      <div id="other-list"></div>
+      <a href="/artigos">Ver todos os posts <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+    </aside>
   </div>
   <section id="newsletter" class="newsletter">
     <div class="wrap newsletter-inner">
       <h2><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>Fique por dentro<br>das novidades</h2>
-      <p>Receba novos artigos, dicas exclusivas e conteúdos especiais no seu e-mail.</p>
+      <p>Receba novos posts, dicas exclusivas e conteúdos especiais no seu e-mail.</p>
       <button class="button light" data-subscribe>Assinar Newsletter <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
     </div>
   </section>
@@ -57,9 +78,9 @@
     </div>
     <div><strong>Links rápidos</strong>
       <a href="/">Início</a>
-      <a href="/artigos">Artigos</a>
+      <a href="/artigos">Posts</a>
       <a href="/#categorias">Categorias</a>
-      <a href="/#sobre">Sobre</a>
+      <a href="/sobre.html">Sobre</a>
       <a href="/#artigos">Destaques</a>
       <a href="#contato">Contato</a>
     </div>

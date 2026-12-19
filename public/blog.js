@@ -2,13 +2,41 @@ import { categories, categoryName } from './categories.js';
 import { api, element } from './client.js';
 import { select, link, icon, publicationDate, cover, articleCard, categoryUrl, initLayout } from './blog-ui.js';
 
+async function otherPosts(id) {
+  const list = select('#other-list');
+  try {
+    const { posts } = await api('posts');
+    for (const post of posts.filter(item => item.id !== id).slice(0, 4)) {
+      const item = link('', '/artigos/' + encodeURIComponent(post.id));
+      const text = element('span');
+      text.append(element('small', '', categoryName(post.category)), post.title);
+      item.append(cover(post), text);
+      list.append(item);
+    }
+    if (!list.childElementCount) select('.other-posts').hidden = true;
+  } catch {
+    list.textContent = 'Não foi possível carregar as sugestões.';
+  }
+}
+
 async function readArticle(page) {
+  const filters = select('.post-filters');
+  const narrow = matchMedia('(max-width: 1050px)');
+  filters.open = !narrow.matches;
+  narrow.addEventListener('change', () => { filters.open = !narrow.matches; });
+  const form = filters.querySelector('form');
+  for (const { title, id } of categories) form.elements.categoria.add(new Option(title, id));
   const previous = document.referrer && new URL(document.referrer);
   if (previous && previous.origin === location.origin && /^\/artigos\/?$/.test(previous.pathname)) {
     select('#back-to-articles').href = '/artigos' + previous.search;
+    for (const field of form.querySelectorAll('[name]')) {
+      field.value = previous.searchParams.get(field.name) || '';
+      if (field.selectedIndex === -1) field.selectedIndex = 0;
+    }
   }
   try {
     const id = decodeURIComponent(location.pathname.split('/').filter(Boolean).at(-1));
+    otherPosts(id);
     const { post } = await api('post', undefined, id);
     document.title = post.title + ' | Vida Intencional';
     const body = element('div', 'content');
@@ -22,10 +50,10 @@ async function readArticle(page) {
       element('p', '', post.excerpt),
       cover(post),
       body,
-      link('Ver todos os artigos', '/artigos', 'button outline')
+      link('Ver todos os posts', '/artigos', 'button outline')
     );
   } catch (error) {
-    page.replaceChildren(element('h1', '', error.status === 404 ? 'Artigo não encontrado' : 'Artigo indisponível'));
+    page.replaceChildren(element('h1', '', error.status === 404 ? 'Post não encontrado' : 'Post indisponível'));
   }
 }
 
@@ -54,9 +82,9 @@ async function initFeatured() {
     const { posts } = await api('posts');
     const featured = posts.filter(post => post.featured).slice(0, 3);
     list.replaceChildren(...featured.map(articleCard));
-    if (!featured.length) list.append(element('p', 'empty-state', 'Ainda não há artigos em destaque.'));
+    if (!featured.length) list.append(element('p', 'empty-state', 'Ainda não há posts em destaque.'));
   } catch {
-    list.replaceChildren(element('p', 'empty-state', 'Não foi possível carregar os artigos. Tente recarregar a página.'));
+    list.replaceChildren(element('p', 'empty-state', 'Não foi possível carregar os posts. Tente recarregar a página.'));
   }
 }
 

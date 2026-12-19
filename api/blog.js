@@ -141,7 +141,7 @@ export default async function handler(req, res) {
     }
     if (action === 'post') {
       const [post] = await query("SELECT * FROM posts WHERE id=$1 AND status='published'", [url.searchParams.get('id')]);
-      if (!post) throw new RequestError(404, 'Artigo não encontrado.');
+      if (!post) throw new RequestError(404, 'Post não encontrado.');
       return send(res, 200, { post });
     }
     if (action === 'subscribe') {
@@ -160,7 +160,7 @@ export default async function handler(req, res) {
     const body = await readBody(req);
     if (action === 'delete') {
       const [deleted] = await query('DELETE FROM posts WHERE id=$1 RETURNING id', [body.id ?? null]);
-      if (!deleted) throw new RequestError(404, 'Artigo não encontrado.');
+      if (!deleted) throw new RequestError(404, 'Post não encontrado.');
       return send(res, 200, { ok: true });
     }
 
@@ -172,8 +172,8 @@ export default async function handler(req, res) {
         WHERE id=$8 RETURNING id`, [...fields, body.id])
       : await query(`INSERT INTO posts (title,category,excerpt,image,content,featured,status,id,published_at)
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,CASE WHEN $7='published' THEN now() END) RETURNING id`,
-      [...fields, `${slug || 'artigo'}-${randomUUID()}`]);
-    if (!saved) throw new RequestError(404, 'Artigo não encontrado.');
+      [...fields, `${slug || 'post'}-${randomUUID()}`]);
+    if (!saved) throw new RequestError(404, 'Post não encontrado.');
     return send(res, 200, { id: saved.id });
   } catch (error) {
     if (!error.status) console.error('Falha na API do blog', error.code || error.name);

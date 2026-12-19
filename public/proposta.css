@@ -122,11 +122,39 @@ nav a::after{height:1px}
 .center{margin-top:2.8rem}
 
 /* Leitura */
+.post-layout.wrap{
+  width:min(92%,1390px);margin-block:3.6rem;display:grid;align-items:start;
+  grid-template-columns:1fr minmax(0,3.2fr) 1.12fr;column-gap:clamp(2rem,4vw,4.5rem);
+}
+.post-layout #back-to-articles{grid-column:2/-1;justify-self:start}
+.post-layout .reading{padding:0;max-width:none;min-width:0}
+.post-layout aside{min-width:0;font-size:.9rem}
+.post-filters{padding:0;border:0}
+.post-filters summary,.other-posts h2{font:400 1.85rem/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink);padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.post-filters summary::after{font-size:.8rem}
+.post-filters form{display:grid;gap:1.15rem;margin-top:1.15rem}
+.post-filters label{min-width:0;font-weight:600;font-size:.84rem}
+.post-filters :is(input,select){display:block;width:100%;background:white;border:1px solid var(--line);border-radius:8px;padding:.7rem .55rem;margin-top:.45rem;font-weight:400;font-size:.88rem}
+.post-filters .button{color:white;text-decoration:none;font-size:.9rem;padding:.75rem;min-height:44px;gap:.7rem}
+#other-list a{display:flex;align-items:center;gap:.85rem;line-height:1.45;padding:1.2rem 0;border-bottom:1px solid var(--line);font-weight:550;overflow-wrap:anywhere}
+#other-list img{width:32%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;flex:none}
+#other-list small{display:block;color:var(--walnut);text-transform:uppercase;letter-spacing:.12em;font-size:.63rem;margin-bottom:.35rem}
+.other-posts>a{display:inline-flex;align-items:center;gap:.6rem;color:var(--walnut);margin-top:1.2rem;font-weight:600}
+.other-posts a:hover{color:var(--caramel);text-decoration:underline}
+@media(max-width:1050px){
+  .post-layout.wrap{display:block;width:min(90%,770px);margin-block:2rem}
+  .post-layout #back-to-articles{margin-bottom:1.4rem}
+  .post-filters{margin-bottom:2rem;padding:1rem;border:1px solid var(--line)}
+  .post-filters summary{font:600 .96rem var(--sans);border:0;padding:0}
+  .post-filters :is(input,select){font-size:1rem}
+  .other-posts{margin-top:3rem}
+  #other-list img{width:90px;aspect-ratio:1}
+}
 .article-page .site-header{border-bottom:1px solid var(--line)}
 #back-to-articles{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:600;color:var(--walnut);margin-bottom:2.25rem}
 #back-to-articles .icon{transform:rotate(180deg)}
 #back-to-articles:hover,.reading .pill:hover{text-decoration:underline;text-underline-offset:.25em}
-.reading h1{font-size:clamp(2.4rem,4.5vw,3.8rem);line-height:1.08;text-wrap:balance}
+.reading h1{font-size:clamp(2.2rem,3.8vw,3.25rem);line-height:1.08}
 .reading .meta + p{color:var(--muted);line-height:1.65}
 .reading img{border-radius:12px;margin-block:2rem}
 .reading .button{margin-top:1rem}
