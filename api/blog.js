@@ -3,8 +3,10 @@ import { database, seedDatabase } from '../lib/db.js';
 
 
 const cookie = 'vida_admin';
+const postColumns = 'id,title,category,excerpt,image,content,featured,status,created_at,published_at';
+const coverPath = '/api/blog?action=cover&id=';
 const maxAge = 8 * 60 * 60;
-const methods = { posts: 'GET', post: 'GET', subscribe: 'POST', login: 'POST', logout: 'POST', admin: 'GET', save: 'POST', delete: 'POST', about: 'GET', saveAbout: 'POST', categories: 'GET', saveCategory: 'POST', deleteCategory: 'POST' };
+const methods = { cover: 'GET', posts: 'GET', post: 'GET', subscribe: 'POST', login: 'POST', logout: 'POST', admin: 'GET', save: 'POST', delete: 'POST', about: 'GET', saveAbout: 'POST', categories: 'GET', saveCategory: 'POST', deleteCategory: 'POST' };
 
 class RequestError extends Error {
   constructor(status, message) {
@@ -42,21 +44,21 @@ function setSession(res, value, age) {
   res.setHeader('Set-Cookie', `${cookie}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${age}${secure}`);
 }
 
-async function readBody(req) {
+async function readBody(req, limit = 250000) {
   if (!req.headers['content-type']?.startsWith('application/json')) {
     throw new RequestError(415, 'Envie os dados em JSON.');
   }
   try {
     if (req.body !== undefined) {
       const raw = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
-      if (Buffer.byteLength(raw) > 250000) throw new Error();
+      if (Buffer.byteLength(raw) > limit) throw new Error();
       return JSON.parse(raw) || {};
     }
     const chunks = [];
     let size = 0;
     for await (const chunk of req) {
       size += chunk.length;
-      if (size > 250000) throw new Error();
+      if (size > limit) throw new Error();
       chunks.push(chunk);
     }
     return JSON.parse(Buffer.concat(chunks).toString()) || {};
@@ -88,12 +90,21 @@ function postFields(body) {
   const title = typeof body.title === 'string' ? body.title.trim() : '';
   const excerpt = typeof body.excerpt === 'string' ? body.excerpt.trim() : '';
   const content = typeof body.content === 'string' ? body.content.trim() : '';
-  const image = (typeof body.image === 'string' ? body.image.trim() : '') || '/img/mountains.jpg';
+  let image = (typeof body.image === 'string' ? body.image.trim() : '') || '/img/mountains.jpg';
   if (!title || title.length > 150 || !excerpt || excerpt.length > 300 || !content || content.length > 50000 ||
       typeof body.category !== 'string' || !body.category || !['draft','published'].includes(body.status)) {
     throw new RequestError(400, 'Confira o título, a categoria, o resumo, o conteúdo e o status.');
   }
-  if (image.length > 500 || !(/^(\/img\/[\w.-]+|https:\/\/[^\s]+)$/i.test(image))) {
+  if (body.upload != null) {
+    const data = body.upload;
+    if (typeof data !== 'string' || data.length > 2800000 || !data.startsWith('/9j/') ||
+        !/^[a-zA-Z0-9+/]+={0,2}$/.test(data) || Buffer.from(data, 'base64').subarray(-2).toString('hex') !== 'ffd9') {
+      throw new RequestError(400, 'Capa inválida. Escolha outra imagem.');
+    }
+    image = coverPath + randomUUID();
+  } else if (body.id && image.startsWith(coverPath)) {
+    image = null; // Preserva a capa já vinculada a este post.
+  } else if (image.length > 500 || !(/^(\/img\/[\w.-]+|https:\/\/[^\s]+)$/i.test(image))) {
     throw new RequestError(400, 'Informe um endereço HTTPS ou uma imagem da pasta /img/.');
   }
   return [title, body.category, excerpt, image, content, body.featured === true, body.status];
@@ -144,6 +155,15 @@ export default async function handler(req, res) {
     }
 
     const query = await database();
+    if (action === 'cover') {
+      const [row] = await query('SELECT cover_data, status FROM posts WHERE image=$1 AND cover_data IS NOT NULL',
+        [coverPath + url.searchParams.get('id')]);
+      if (!row || (row.status !== 'published' && (!process.env.SESSION_SECRET || !authenticated(req)))) {
+        throw new RequestError(404, 'Capa não encontrada.');
+      }
+      res.setHeader('Content-Type', 'image/jpeg');
+      return res.end(Buffer.from(row.cover_data, 'base64'));
+    }
     const listCategories = () => query('SELECT id,title,description FROM categories ORDER BY sort_order');
     if (action === 'categories') return send(res, 200, { categories: await listCategories() });
     if (action === 'about') {
@@ -171,7 +191,7 @@ export default async function handler(req, res) {
       return send(res, 200, { posts });
     }
     if (action === 'post') {
-      const [post] = await query("SELECT * FROM posts WHERE id=$1 AND status='published'", [url.searchParams.get('id')]);
+      const [post] = await query(`SELECT ${postColumns} FROM posts WHERE id=$1 AND status='published'`, [url.searchParams.get('id')]);
       if (!post) throw new RequestError(404, 'Post não encontrado.');
       return send(res, 200, { post });
     }
@@ -183,12 +203,12 @@ export default async function handler(req, res) {
       return send(res, 200, { ok: true });
     }
     if (action === 'admin') {
-      const posts = await query('SELECT * FROM posts ORDER BY created_at DESC, id');
+      const posts = await query(`SELECT ${postColumns} FROM posts ORDER BY created_at DESC, id`);
       const subscribers = await query('SELECT * FROM subscribers ORDER BY created_at DESC');
       return send(res, 200, { posts, subscribers, categories: await listCategories() });
     }
 
-    const body = await readBody(req);
+    const body = await readBody(req, action === 'save' ? 3100000 : 250000);
     if (action === 'saveCategory') {
       const title = typeof body.title === 'string' ? body.title.trim().replace(/\s+/g, ' ') : '';
       const description = typeof body.description === 'string' ? body.description.trim() : '';
@@ -226,12 +246,13 @@ export default async function handler(req, res) {
     const fields = postFields(body);
     const slug = fields[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 65).replace(/^-|-$/g, '');
     const [saved] = body.id
-      ? await query(`UPDATE posts SET title=$1,category=$2,excerpt=$3,image=$4,content=$5,featured=$6,status=$7,
+      ? await query(`UPDATE posts SET title=$1,category=$2,excerpt=$3,image=COALESCE($4::text,image),content=$5,featured=$6,status=$7,
+        cover_data=CASE WHEN $4::text IS NULL THEN cover_data ELSE $9 END,
         published_at=CASE WHEN $7='published' THEN COALESCE(published_at,now()) ELSE NULL END
-        WHERE id=$8 RETURNING id`, [...fields, body.id])
-      : await query(`INSERT INTO posts (title,category,excerpt,image,content,featured,status,id,published_at)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,CASE WHEN $7='published' THEN now() END) RETURNING id`,
-      [...fields, `${slug || 'post'}-${randomUUID()}`]);
+        WHERE id=$8 RETURNING id`, [...fields, body.id, body.upload ?? null])
+      : await query(`INSERT INTO posts (title,category,excerpt,image,content,featured,status,id,published_at,cover_data)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,CASE WHEN $7='published' THEN now() END,$9) RETURNING id`,
+      [...fields, `${slug || 'post'}-${randomUUID()}`, body.upload ?? null]);
     if (!saved) throw new RequestError(404, 'Post não encontrado.');
     return send(res, 200, { id: saved.id });
   } catch (error) {

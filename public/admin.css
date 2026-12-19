@@ -112,3 +112,9 @@
   .category-row{flex-wrap:wrap}
   .category-row>div{flex:1 0 100%}
 }
+
+.cover-picker{margin:0;padding:1rem;border:1px solid var(--line);border-radius:10px;min-width:0}
+.cover-picker legend{padding-inline:.4rem;font-weight:600;font-size:.91rem}
+.cover-picker small{display:block;margin:.5rem 0 1rem;color:var(--muted);overflow-wrap:anywhere}
+#cover-preview{width:min(100%,360px);aspect-ratio:3/2;object-fit:cover;border-radius:9px;margin-bottom:1rem}
+#clear-cover{font-size:.88rem;color:var(--walnut);text-decoration:underline;text-underline-offset:3px}

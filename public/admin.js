@@ -2,11 +2,13 @@ import { setCategories, categoryName } from './categories.js';
 import { categoryManager } from './admin-categories.js';
 import { api, element, dateLabel } from './client.js';
 import { cover } from './blog-ui.js';
+import { setupCover } from './admin-cover.js';
 import { loadAbout } from './admin-about.js';
 
 const login = document.querySelector('#login');
 const dashboard = document.querySelector('#dashboard');
 const editor = document.querySelector('#editor');
+const picker = setupCover(editor);
 const deleteButton = document.querySelector('#delete-post');
 const status = document.querySelector('#admin-status');
 let editing;
@@ -57,9 +59,10 @@ function edit(post) {
   document.querySelector('#editor-title').textContent = post ? 'Editar post' : 'Novo post';
   deleteButton.hidden = !post;
   if (post) {
-    for (const field of ['title','category','excerpt','image','content','status']) editor.elements[field].value = post[field];
+    for (const field of ['title','category','excerpt','content','status']) editor.elements[field].value = post[field];
     editor.elements.featured.checked = post.featured;
   }
+  picker.reset(post?.image);
 }
 
 async function refresh() {
@@ -132,7 +135,8 @@ editor.addEventListener('submit', async event => {
   const data = Object.fromEntries(new FormData(editor));
   button.disabled = deleteButton.disabled = true;
   try {
-    await api('save', { ...data, id: editing, featured: editor.elements.featured.checked });
+    const post = { ...data, id: editing, featured: editor.elements.featured.checked };
+    await api('save', { ...post, ...picker.value() });
     status.textContent = data.status === 'published' ? 'Post publicado.' : 'Rascunho salvo.';
     edit();
     await refresh();
