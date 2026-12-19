@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 290" stroke="#e77984" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35">
+<defs>
+<g id="leaf"><path d="M0 0C14-38 67-19 103-42 85-24 80-9 58-2 39 5 25-6 0 0Z"/><path d="M0 0C34-12 60-4 95-36M15-6Q30-16 48-18M65-10Q78-15 83-22"/></g>
+<g id="small"><path d="M0 0C19-29 47-15 80-26 62-14 53 4 26-1Q10-4 0 0ZM3-1Q19-9 37-9T69-21"/></g>
+</defs>
+<path d="M103-8Q189 91 299 78M103-8Q179 92 273 79M171 49C101 62 59 122 49 208M158 54Q67 88 52 188M218 69Q267 52 309-2M215 68Q249 61 279 30M131 66Q86 64 47 34M86 109Q114 140 122 175"/>
+<use xlink:href="#leaf" transform="translate(50 188) rotate(101) scale(.95)"/>
+<use xlink:href="#leaf" transform="translate(61 151) rotate(148) scale(.74)"/>
+<use xlink:href="#leaf" transform="translate(58 157) rotate(76) scale(.76)"/>
+<use xlink:href="#small" transform="translate(88 108) rotate(182) scale(.93)"/>
+<use xlink:href="#small" transform="translate(120 169) rotate(95) scale(.73)"/>
+<use xlink:href="#leaf" transform="translate(102 85) rotate(70) scale(.88)"/>
+<use xlink:href="#leaf" transform="translate(154 56) rotate(100) scale(1.05)"/>
+<use xlink:href="#small" transform="translate(141 61) rotate(187)"/>
+<use xlink:href="#leaf" transform="translate(89 57) rotate(240) scale(.82)"/>
+<use xlink:href="#small" transform="translate(46 34) rotate(243) scale(.64)"/>
+<use xlink:href="#small" transform="translate(138 25) rotate(205)"/>
+<use xlink:href="#leaf" transform="translate(177 51) rotate(-35)"/>
+<use xlink:href="#leaf" transform="translate(198 61) rotate(64) scale(.85)"/>
+<use xlink:href="#small" transform="translate(234 74) rotate(62) scale(.85)"/>
+<use xlink:href="#leaf" transform="translate(268 41) rotate(-7) scale(.95)"/>
+<use xlink:href="#small" transform="translate(244 57) rotate(-38) scale(.94)"/>
+<use xlink:href="#leaf" transform="translate(272 78) rotate(37) scale(.83)"/>
+</svg>

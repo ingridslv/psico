@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Painel editorial | Vida Intencional</title><link rel="stylesheet" href="/styles.css"><script type="module" src="/admin.js"></script></head>
+<body class="admin"><header class="site-header"><div class="wrap header-inner"><a href="/" class="brand">Vida Intencional</a><a href="/" class="button outline">Ver blog</a></div></header>
+<main class="wrap section">
+  <span class="pill">Administração</span><h1>Painel editorial</h1><p role="status" id="admin-status"></p>
+  <form id="login" class="panel" hidden><label>Senha do painel<input name="password" type="password" autocomplete="current-password" required></label><button class="button">Entrar</button></form>
+  <section id="dashboard" hidden>
+    <div class="dashboard-bar"><p id="metrics"></p><button class="button outline" id="logout">Sair</button></div>
+    <div class="dashboard-grid">
+      <section class="panel"><div class="dashboard-bar"><h2>Artigos</h2><button class="button" id="new-post">Novo artigo</button></div><div id="post-list"></div></section>
+      <form class="panel editor" id="editor"><h2 id="editor-title">Novo artigo</h2>
+        <label>Título<input name="title" required maxlength="150"></label>
+        <label>Categoria<select name="category" required></select></label>
+        <label>Resumo<textarea name="excerpt" rows="2" required maxlength="300"></textarea></label>
+        <label>Capa (URL HTTPS ou /img/…)<input name="image" maxlength="500" placeholder="/img/mountains.jpg"></label>
+        <label>Conteúdo (separe os parágrafos com uma linha em branco)<textarea name="content" rows="10" required maxlength="50000"></textarea></label>
+        <label>Status<select name="status"><option value="draft">Rascunho</option><option value="published">Publicado</option></select></label>
+        <label class="check"><input name="featured" type="checkbox"> Exibir nos destaques</label>
+        <div class="actions"><button class="button" type="submit">Salvar artigo</button><button class="button outline" id="delete-post" type="button" hidden>Excluir</button></div>
+      </form>
+    </div>
+    <section class="panel subscribers"><h2>Inscritos na newsletter</h2><ul id="subscribers"></ul></section>
+  </section>
+</main></body></html>

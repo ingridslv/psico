@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/artigos/:slug", "destination": "/artigo" }]
+}
