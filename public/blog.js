@@ -1,4 +1,4 @@
-import { categories, categoryName } from './categories.js';
+import { categories, categoryName, initialCategories } from './categories.js';
 import { api, element } from './client.js';
 import { select, link, icon, publicationDate, cover, articleCard, categoryUrl, initLayout } from './blog-ui.js';
 
@@ -58,19 +58,31 @@ async function readArticle(page) {
 }
 
 function renderTopics() {
+  for (const item of select('.hero-topics').querySelectorAll('a')) {
+    const id = new URL(item.href).searchParams.get('categoria');
+    const category = categories.find(c => c.id === id);
+    if (!category) item.remove();
+    else item.lastChild.textContent = category.title;
+  }
   const topics = [
     ['bem-estar', 'Equilíbrio & Bem-estar', 'Saúde, mente, hábitos e qualidade de vida.', 'equilibrio'],
     ['carreira', 'Carreira & Propósito', 'Desenvolvimento profissional, planejamento e realização.', 'mesa'],
     ['produtividade', 'Produtividade Consciente', 'Organização, foco e gestão do tempo com leveza.', 'diario'],
     ['estilo-de-vida', 'Vida em Movimento', 'Viagens, experiências e inspirações para uma vida mais rica.', 'trilha']
   ];
-  for (const [category, title, description, photo] of topics) {
-    const topic = link('', categoryUrl(category), 'topic');
+  const featured = categories.filter(item => topics.some(([id]) => id === item.id));
+  const selected = featured.length ? featured : categories.slice(0, 4);
+  for (const category of selected) {
+    const original = initialCategories.find(item => item.id === category.id);
+    const [, title, description, photo] = topics.find(([id]) => id === category.id) ?? [];
+    const topic = link('', categoryUrl(category.id), 'topic');
     const image = element('img');
     image.alt = '';
-    image.src = '/img/' + photo + '.webp';
+    image.src = '/img/' + (photo || 'diario') + '.webp';
     const copy = element('span');
-    copy.append(element('strong', '', title), document.createTextNode(description));
+    const label = title && category.title === original?.title ? title : category.title;
+    const summary = description && category.description === original?.text ? description : category.description;
+    copy.append(element('strong', '', label), document.createTextNode(summary || 'Ver posts'));
     topic.append(image, copy, icon('arrow'));
     select('#topics').append(topic);
   }
@@ -101,7 +113,7 @@ function updateMenu() {
   }
 }
 
-initLayout();
+await initLayout();
 const articlePage = select('#article-page');
 if (articlePage) {
   await readArticle(articlePage);

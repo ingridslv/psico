@@ -1,4 +1,4 @@
-import { categories, categoryName } from './categories.js';
+import { categories, categoryName, setCategories } from './categories.js';
 import { api, element, dateLabel } from './client.js';
 
 const select = selector => document.querySelector(selector);
@@ -107,13 +107,15 @@ function initNewsletter() {
   });
 }
 
-function initLayout() {
+async function initLayout() {
   select('#year').textContent = new Date().getFullYear();
+  initMenu();
+  initNewsletter();
+  const result = await api('categories').catch(() => null);
+  if (result) setCategories(result.categories);
   for (const category of categories) {
     select('#footer-categories').append(link(category.title, categoryUrl(category.id)));
   }
-  initMenu();
-  initNewsletter();
 }
 
 function categoryUrl(id) {

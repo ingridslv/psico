@@ -289,3 +289,5 @@ dialog h2{font-size:2.7rem}
 @media(max-width:540px){
   .header-cta{width:42px;height:42px;padding:0;gap:0}
 }
+
+.hero-topics a,.topic strong,.topic span,#footer-categories a,.category-filters button{min-width:0;overflow-wrap:anywhere}

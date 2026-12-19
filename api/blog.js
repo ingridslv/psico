@@ -1,10 +1,10 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { database, seedDatabase } from '../lib/db.js';
-import { categories } from '../public/categories.js';
+
 
 const cookie = 'vida_admin';
 const maxAge = 8 * 60 * 60;
-const methods = { posts: 'GET', post: 'GET', subscribe: 'POST', login: 'POST', logout: 'POST', admin: 'GET', save: 'POST', delete: 'POST' };
+const methods = { posts: 'GET', post: 'GET', subscribe: 'POST', login: 'POST', logout: 'POST', admin: 'GET', save: 'POST', delete: 'POST', about: 'GET', saveAbout: 'POST', categories: 'GET', saveCategory: 'POST', deleteCategory: 'POST' };
 
 class RequestError extends Error {
   constructor(status, message) {
@@ -65,13 +65,32 @@ async function readBody(req) {
   }
 }
 
+function aboutFields(body) {
+  function text(value, limit) {
+    if (typeof value !== 'string' || !value.trim() || value.length > limit || value.includes('\0')) {
+      throw new RequestError(400, 'Preencha todos os campos da página Sobre dentro dos limites indicados.');
+    }
+    return value.trim();
+  }
+  function list(items, format) {
+    if (!Array.isArray(items) || items.length > 20) throw new RequestError(400, 'Use até 20 itens por seção.');
+    return items.map(item => format(item || {}));
+  }
+  return {
+    intro: text(body.intro, 250),
+    bio: text(body.bio, 5000),
+    experience: list(body.experience, item => ({ title: text(item.title, 150), description: text(item.description, 1500) })),
+    quotes: list(body.quotes, item => ({ text: text(item.text, 500), author: text(item.author, 120) }))
+  };
+}
+
 function postFields(body) {
   const title = typeof body.title === 'string' ? body.title.trim() : '';
   const excerpt = typeof body.excerpt === 'string' ? body.excerpt.trim() : '';
   const content = typeof body.content === 'string' ? body.content.trim() : '';
   const image = (typeof body.image === 'string' ? body.image.trim() : '') || '/img/mountains.jpg';
   if (!title || title.length > 150 || !excerpt || excerpt.length > 300 || !content || content.length > 50000 ||
-      !categories.some(category => category.id === body.category) || !['draft','published'].includes(body.status)) {
+      typeof body.category !== 'string' || !body.category || !['draft','published'].includes(body.status)) {
     throw new RequestError(400, 'Confira o título, a categoria, o resumo, o conteúdo e o status.');
   }
   if (image.length > 500 || !(/^(\/img\/[\w.-]+|https:\/\/[^\s]+)$/i.test(image))) {
@@ -119,19 +138,31 @@ export default async function handler(req, res) {
     }
 
     if (action === 'login') configured();
-    if (['admin','save','delete'].includes(action)) {
+    if (['admin','save','delete','saveAbout','saveCategory','deleteCategory'].includes(action)) {
       configured();
       if (!authenticated(req)) throw new RequestError(401, 'Entre para acessar o painel.');
     }
 
     const query = await database();
+    const listCategories = () => query('SELECT id,title,description FROM categories ORDER BY sort_order');
+    if (action === 'categories') return send(res, 200, { categories: await listCategories() });
+    if (action === 'about') {
+      const [row] = await query('SELECT content FROM about_page WHERE id=1');
+      return send(res, 200, { content: row?.content ?? null });
+    }
+    if (action === 'saveAbout') {
+      const content = aboutFields(await readBody(req));
+      await query(`INSERT INTO about_page (id, content) VALUES (1,$1)
+        ON CONFLICT (id) DO UPDATE SET content=EXCLUDED.content`, [JSON.stringify(content)]);
+      return send(res, 200, { ok: true });
+    }
     if (action === 'login') return send(res, 200, await login(req, res, query));
     if (action === 'posts') {
       const search = (url.searchParams.get('q') || '').trim().slice(0, 120);
       const words = search.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]+/gu);
       if (search && !words) return send(res, 200, { posts: [] });
       // A busca inclui o texto completo, mas a listagem só transfere os resumos.
-      const filter = words ? `AND translate(lower(concat_ws(' ',title,excerpt,category,content)),
+      const filter = words ? `AND translate(lower(concat_ws(' ',title,excerpt,(SELECT c.title FROM categories c WHERE c.id=posts.category),content)),
         'áàãâäéèêëíìîïóòõôöúùûüçñ','aaaaaeeeeiiiiooooouuuucn') LIKE ALL($1::text[])` : '';
       const posts = await query(`SELECT id,title,category,excerpt,image,featured,published_at,
         GREATEST(1, CEIL(array_length(regexp_split_to_array(content, '\\s+'), 1) / 200.0))::int AS minutes
@@ -154,10 +185,38 @@ export default async function handler(req, res) {
     if (action === 'admin') {
       const posts = await query('SELECT * FROM posts ORDER BY created_at DESC, id');
       const subscribers = await query('SELECT * FROM subscribers ORDER BY created_at DESC');
-      return send(res, 200, { posts, subscribers });
+      return send(res, 200, { posts, subscribers, categories: await listCategories() });
     }
 
     const body = await readBody(req);
+    if (action === 'saveCategory') {
+      const title = typeof body.title === 'string' ? body.title.trim().replace(/\s+/g, ' ') : '';
+      const description = typeof body.description === 'string' ? body.description.trim() : '';
+      if (!title || title.length > 60 || description.length > 250 || title.toLowerCase() === 'todas') {
+        throw new RequestError(400, 'Escolha um nome de até 60 caracteres diferente de “Todas” e uma descrição de até 250 caracteres.');
+      }
+      const slug = title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const [saved] = body.id
+        ? await query('UPDATE categories SET title=$1,description=$2 WHERE id=$3 RETURNING id', [title, description, body.id])
+        : await query('INSERT INTO categories (title,description,id) VALUES ($1,$2,$3) RETURNING id',
+          [title, description, (slug || 'categoria') + '-' + randomUUID().slice(0, 8)]);
+      if (!saved) throw new RequestError(404, 'Categoria não encontrada.');
+      return send(res, 200, saved);
+    }
+    if (action === 'deleteCategory') {
+      const { id, destination } = body;
+      if (!id || id === destination) throw new RequestError(400, 'Escolha outra categoria de destino.');
+      const [removed] = await query(`WITH moved AS (
+        UPDATE posts SET category=$2 WHERE category=$1 AND $2::text IS NOT NULL
+          AND EXISTS (SELECT FROM categories WHERE id=$2)
+      )
+      DELETE FROM categories WHERE id=$1 AND EXISTS (SELECT FROM categories WHERE id<>$1)
+        AND ($2::text IS NULL OR EXISTS (SELECT FROM categories WHERE id=$2))
+        AND ($2::text IS NOT NULL OR NOT EXISTS (SELECT FROM posts WHERE category=$1))
+      RETURNING id`, [id, destination || null]);
+      if (!removed) throw new RequestError(409, 'Mantenha pelo menos uma categoria e escolha um destino para os posts vinculados.');
+      return send(res, 200, { ok: true });
+    }
     if (action === 'delete') {
       const [deleted] = await query('DELETE FROM posts WHERE id=$1 RETURNING id', [body.id ?? null]);
       if (!deleted) throw new RequestError(404, 'Post não encontrado.');
@@ -176,6 +235,8 @@ export default async function handler(req, res) {
     if (!saved) throw new RequestError(404, 'Post não encontrado.');
     return send(res, 200, { id: saved.id });
   } catch (error) {
+    if (error.code === '23505' && action === 'saveCategory') return send(res, 409, { error: 'Já existe uma categoria com esse nome.' });
+    if (error.code === '23503') return send(res, 409, { error: 'As categorias mudaram. Atualize a página e confira a categoria selecionada.' });
     if (!error.status) console.error('Falha na API do blog', error.code || error.name);
     send(res, error.status || 503, { error: error.status ? error.message : 'O banco de dados está indisponível no momento.' });
   }

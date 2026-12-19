@@ -50,3 +50,5 @@
 .quote-controls button:first-child svg{transform:rotate(180deg)}
 .quotes :focus-visible{outline-color:white}
 @media(prefers-reduced-motion:reduce){.quote-list figure{transition:none}}
+.quote-list blockquote,#biography p,.experience p{white-space:pre-line}
+.quote-list,.experience,#biography,#intro{overflow-wrap:anywhere}

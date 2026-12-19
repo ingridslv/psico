@@ -1,14 +1,50 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Painel editorial | Vida Intencional</title><link rel="stylesheet" href="/styles.css"><script type="module" src="/admin.js"></script></head>
-<body class="admin"><header class="site-header"><div class="wrap header-inner"><a href="/" class="brand">Vida Intencional</a><a href="/" class="button outline">Ver blog</a></div></header>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel editorial | Vida Intencional</title>
+  <link rel="icon" href="/img/lotus-cafe.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/proposta.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body class="admin">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Vida Intencional Blog"><img src="/img/lotus-cafe.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
+    <a href="/" class="button outline">Ver blog <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+  </div>
+</header>
+<aside id="sidebar" aria-label="Menu administrativo" hidden>
+  <button id="side-toggle" aria-expanded="false" aria-controls="side-links"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#menu"/></svg>Menu do painel</button>
+  <div id="side-links">
+    <h2>Gerenciar</h2>
+    <button data-view="posts" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#layers"/></svg>Posts cadastrados</button>
+    <button data-view="editor"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#file"/></svg><span>Publicar post</span></button>
+    <button data-view="category-panel"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#sort"/></svg>Categorias</button>
+    <button data-view="newsletter"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>Inscritos</button>
+    <button data-view="about-editor"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#book"/></svg>Editar página Sobre</button>
+    <h2>Páginas do site</h2>
+    <a href="/" target="_blank" rel="noopener">Início</a>
+    <a href="/artigos" target="_blank" rel="noopener">Posts</a>
+    <a href="/sobre.html" target="_blank" rel="noopener">Sobre</a>
+    <button id="logout"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg>Sair</button>
+  </div>
+</aside>
 <main class="wrap section">
-  <span class="pill">Administração</span><h1>Painel editorial</h1><p role="status" id="admin-status"></p>
-  <form id="login" class="panel" hidden><label>Senha do painel<input name="password" type="password" autocomplete="current-password" required></label><button class="button">Entrar</button></form>
+  <span class="eyebrow">Administração</span>
+  <h1>Painel <em>editorial</em></h1>
+  <p role="status" id="admin-status"></p>
+  <form id="login" hidden>
+    <label>Senha do painel<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="button">Entrar <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+  </form>
   <section id="dashboard" hidden>
-    <div class="dashboard-bar"><p id="metrics"></p><button class="button outline" id="logout">Sair</button></div>
-    <div class="dashboard-grid">
-      <section class="panel"><div class="dashboard-bar"><h2>Posts</h2><button class="button" id="new-post">Novo post</button></div><div id="post-list"></div></section>
-      <form class="panel editor" id="editor"><h2 id="editor-title">Novo post</h2>
+    <p id="metrics"></p>
+      <section class="panel" id="posts"><div class="dashboard-bar"><h2>Posts cadastrados</h2><button class="button" id="new-post">Novo post</button></div><div id="post-list"></div></section>
+      <form class="panel editor" id="editor" hidden><h2 id="editor-title">Novo post</h2>
         <label>Título<input name="title" required maxlength="150"></label>
         <label>Categoria<select name="category" required></select></label>
         <label>Resumo<textarea name="excerpt" rows="2" required maxlength="300"></textarea></label>
@@ -18,7 +54,38 @@
         <label class="check"><input name="featured" type="checkbox"> Exibir nos destaques</label>
         <div class="actions"><button class="button" type="submit">Salvar post</button><button class="button outline" id="delete-post" type="button" hidden>Excluir</button></div>
       </form>
-    </div>
-    <section class="panel subscribers"><h2>Inscritos na newsletter</h2><ul id="subscribers"></ul></section>
+    <section class="panel" id="category-panel" hidden>
+      <div class="dashboard-bar"><h2>Categorias</h2><button class="button" id="add-category">Nova categoria</button></div>
+      <form id="category-form" hidden>
+        <h3></h3>
+        <label>Nome<input name="title" maxlength="60" required></label>
+        <label>Descrição opcional<textarea name="description" rows="2" maxlength="250"></textarea></label>
+        <label hidden>Transferir posts e rascunhos para<select name="destination"></select></label>
+        <p class="category-note"></p>
+        <div class="actions"><button class="button" type="submit">Salvar categoria</button><button type="button" class="button outline">Cancelar</button></div>
+      </form>
+      <p role="status"></p>
+      <div id="category-list"></div>
+    </section>
+    <section class="panel subscribers" id="newsletter" hidden><h2>Inscritos na newsletter</h2><ul id="subscribers"></ul></section>
+    <form id="about-editor" class="panel" hidden>
+      <div class="dashboard-bar"><h2>Página <em>Sobre</em></h2><a href="/sobre.html" target="_blank" rel="noopener">Ver página ↗</a></div>
+      <fieldset disabled>
+        <label>Apresentação do banner<input name="intro" maxlength="250" required></label>
+        <label>Biografia<textarea name="bio" maxlength="5000" rows="7" required></textarea></label>
+        <section>
+          <div class="dashboard-bar"><h3>Experiências</h3><button type="button" class="button outline" data-add="experience">+ Experiência</button></div>
+          <div id="experience-list"></div>
+        </section>
+        <section>
+          <div class="dashboard-bar"><h3>Citações</h3><button type="button" class="button outline" data-add="quotes">+ Citação</button></div>
+          <div id="quotes-list"></div>
+        </section>
+      </fieldset>
+      <div class="about-save">
+        <p role="status"></p>
+        <button class="button" type="submit" disabled>Salvar alterações</button>
+      </div>
+    </form>
   </section>
 </main></body></html>

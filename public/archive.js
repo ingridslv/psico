@@ -2,7 +2,7 @@ import { categories } from './categories.js';
 import { api, element } from './client.js';
 import { select, initLayout, articleCard } from './blog-ui.js';
 
-initLayout();
+await initLayout();
 
 const search = select('#search');
 const order = select('#order');
@@ -92,6 +92,9 @@ async function update(delay = 0) {
   if (duration.value) next.set('tempo', duration.value);
   if (order.value) next.set('ordem', order.value);
   clear.hidden = !next.size;
+  const description = select('#category-description');
+  description.textContent = categories.find(item => item.id === category)?.description || '';
+  description.hidden = !description.textContent;
   history.replaceState(null, '', location.pathname + (next.size ? '?' + next : '') + location.hash);
   for (const button of filterBar.children) {
     button.setAttribute('aria-pressed', String(button.dataset.id === category));
