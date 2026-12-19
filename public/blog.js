@@ -29,16 +29,7 @@ async function readArticle(page) {
   }
 }
 
-function renderCategories() {
-  for (const category of categories) {
-    const href = categoryUrl(category.id);
-    const card = link('', href, 'category-card');
-    const icons = element('span', 'card-icons');
-    icons.append(icon(category.icon), icon('arrow'));
-    card.append(icons, element('strong', '', category.title), element('span', '', category.text),
-      element('span', 'pill', 'Ver artigos'));
-    select('#category-list').append(card);
-  }
+function renderTopics() {
   const topics = [
     ['bem-estar', 'Equilíbrio & Bem-estar', 'Saúde, mente, hábitos e qualidade de vida.', 'equilibrio'],
     ['carreira', 'Carreira & Propósito', 'Desenvolvimento profissional, planejamento e realização.', 'mesa'],
@@ -49,22 +40,18 @@ function renderCategories() {
     const topic = link('', categoryUrl(category), 'topic');
     const image = element('img');
     image.alt = '';
-    image.loading = 'lazy';
     image.src = '/img/' + photo + '.webp';
     const copy = element('span');
     copy.append(element('strong', '', title), document.createTextNode(description));
     topic.append(image, copy, icon('arrow'));
     select('#topics').append(topic);
   }
-  select('#category-count').textContent = categories.length;
-  select('#topic-count').textContent = topics.length;
 }
 
 async function initFeatured() {
   const list = select('#article-list');
   try {
     const { posts } = await api('posts');
-    select('#post-count').textContent = posts.length;
     const featured = posts.filter(post => post.featured).slice(0, 3);
     list.replaceChildren(...featured.map(articleCard));
     if (!featured.length) list.append(element('p', 'empty-state', 'Ainda não há artigos em destaque.'));
@@ -91,7 +78,7 @@ if (articlePage) {
   await readArticle(articlePage);
 } else {
   initLayout();
-  renderCategories();
+  renderTopics();
   window.addEventListener('hashchange', updateMenu);
   updateMenu();
   await initFeatured();

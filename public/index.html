@@ -6,9 +6,9 @@
   <meta name="description" content="Reflexões e ideias práticas sobre bem-estar, carreira e desenvolvimento pessoal para uma vida mais leve e intencional.">
   <title>Vida Intencional Blog</title>
   <link rel="icon" href="/img/lotus.svg">
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/allura.woff2" crossorigin>
-  <link rel="preload" as="image" href="/img/amanhecer.webp">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/lora.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/blog.js"></script>
 </head>
@@ -34,45 +34,20 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Bem-vinda ao blog</p>
-        <h1>Conteúdos para uma<br>vida mais leve e <em>intencional</em></h1>
-        <p>Reflexões, ideias e orientações práticas sobre bem-estar, carreira, produtividade, desenvolvimento pessoal e estilo de vida, para você viver com mais equilíbrio, propósito e realização.</p>
+        <h1>Uma vida mais<br>leve e <em>intencional</em></h1>
+        <p>Reflexões e ideias práticas para viver com mais equilíbrio, clareza e propósito.</p>
         <div class="actions">
           <a class="button" href="/artigos">Ler artigos <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
-          <a class="button outline" href="#sobre">Sobre mim</a>
+          <a class="button outline" href="#sobre">Sobre mim <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#down"/></svg></a>
+        </div>
+        <div class="hero-topics">
+          <a href="/artigos?categoria=bem-estar"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#lotus"/></svg>Bem-estar</a>
+          <a href="/artigos?categoria=estilo-de-vida"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#heart"/></svg>Estilo de Vida</a>
+          <a href="/artigos?categoria=produtividade"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#check"/></svg>Produtividade</a>
         </div>
       </div>
       <div class="portrait" aria-hidden="true">
-        <svg viewBox="0 0 510 485" preserveAspectRatio="none">
-          <path fill="#f2c5c6" d="M71 485C-38 328-16 180 97 136 227 86 285 4 388 6c95 2 142 82 111 178-19 58-48 112-28 188q19 65-3 113Z"/>
-        </svg>
         <img src="/img/retrato.webp" width="880" height="1320" alt="" fetchpriority="high">
-      </div>
-    </div>
-  </section>
-
-  <section class="section categories" id="categorias">
-    <div class="wrap">
-      <div class="section-title">
-        <span class="pill">Explore o conteúdo</span>
-        <h2>Navegue pelas <em>Categorias do Blog</em></h2>
-        <p>Encontre artigos, reflexões e dicas práticas sobre os temas que fazem parte de uma vida mais leve e intencional.</p>
-      </div>
-      <div class="category-grid" id="category-list"></div>
-    </div>
-  </section>
-
-  <section id="artigos" class="featured" tabindex="-1">
-    <div class="feature-banner">
-      <div class="section-title wrap">
-        <span class="pill">Em destaque no blog</span>
-        <h2>Artigos em <em>Destaque</em></h2>
-        <p>Uma seleção de conteúdos para inspirar, informar e ajudar você a viver de forma mais leve e intencional.</p>
-      </div>
-    </div>
-    <div class="wrap articles-wrap">
-      <div id="article-list" class="article-grid" aria-live="polite"><p>Carregando artigos…</p></div>
-      <div class="actions center">
-        <a class="button outline" href="/artigos">Ver todos os artigos <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -86,8 +61,32 @@
     <div>
       <span class="pill">Sobre o blog</span>
       <h2>Uma jornada de <em>conteúdo e inspiração</em></h2>
-      <p>Aqui compartilho ideias, reflexões e orientações práticas para te ajudar a viver com mais equilíbrio, clareza e propósito. É um espaço para aprender, se inspirar e aplicar, no seu ritmo, mudanças reais no dia a dia.</p>
+      <p>Aqui compartilho ideias, reflexões e orientações práticas para<br class="about-break"> te ajudar a viver com mais equilíbrio, clareza e propósito. Muitos textos nascem de perguntas que também me faço. Como encontrar tempo para descansar em uma semana cheia? Como saber se é hora de mudar de carreira?</p>
+      <p>Meu convite é que você leve uma ideia de cada leitura para o seu dia a dia. Experimente no seu ritmo, adapte o que precisar e descubra o que faz sentido para você.</p>
       <a class="button" href="#processo">Conheça mais <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section id="categorias" class="topic-banner">
+    <div class="section-title wrap">
+      <span class="pill">Editorias do blog</span>
+      <h2>Temas em <em>Foco</em></h2>
+      <p>Conheça os temas que guiam nossas conversas por aqui, com artigos, séries e reflexões especiais.</p>
+    </div>
+    <div class="topic-grid wrap" id="topics"></div>
+  </section>
+
+  <section id="artigos" class="featured" tabindex="-1">
+    <div class="section-title wrap">
+      <span class="pill">Em destaque no blog</span>
+      <h2>Artigos em <em>Destaque</em></h2>
+      <p>Uma seleção de conteúdos para inspirar, informar e ajudar você a viver de forma mais leve e intencional.</p>
+    </div>
+    <div class="wrap articles-wrap">
+      <div id="article-list" class="article-grid" aria-live="polite"><p>Carregando artigos…</p></div>
+      <div class="actions center">
+        <a class="button outline" href="/artigos">Ver todos os artigos <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+      </div>
     </div>
   </section>
 
@@ -106,24 +105,6 @@
       </ol>
     </div>
   </section>
-
-  <section class="section wrap" id="editorias">
-    <div class="section-title">
-      <span class="pill">Editorias do blog</span>
-      <h2>Temas em <em>Foco</em></h2>
-      <p>Conheça os temas que guiam nossas conversas por aqui, com artigos, séries e reflexões especiais.</p>
-    </div>
-    <div class="topic-grid" id="topics"></div>
-  </section>
-
-  <div class="numbers">
-    <div class="wrap">
-      <a href="/artigos"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#file"/></svg><span><b id="post-count"></b>Artigos publicados</span></a>
-      <a href="#editorias"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#book"/></svg><span><b id="topic-count"></b>Editorias do blog</span></a>
-      <a href="#categorias"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#layers"/></svg><span><b id="category-count"></b>Categorias de conteúdo</span></a>
-      <button data-subscribe><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#bell"/></svg><strong>Novidades<br>por e-mail</strong></button>
-    </div>
-  </div>
 
   <section class="section faq wrap" id="duvidas">
     <div class="section-title">

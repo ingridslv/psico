@@ -30,6 +30,6 @@ A página é composta de HTML, CSS e módulos JavaScript. Os estilos seguem a la
 
 Os destaques ficam em /#artigos. A página /artigos lista todos os textos publicados, inclusive os que não são destaques. A busca consulta título, resumo, categoria e conteúdo. Os parâmetros q, categoria, tempo e ordem permitem compartilhar uma seleção, por exemplo /artigos?categoria=bem-estar&tempo=curta. Os endereços antigos do acervo redirecionam para a nova página.
 
-A página lê as publicações e o tempo estimado de leitura da API. A faixa de indicadores conta as publicações, editorias e categorias existentes.
+A página lê as publicações e o tempo estimado de leitura da API.
 
 Os retratos ilustrativos estão em public/img/retrato.webp (fundo transparente) e public/img/autora.webp. O arquivo IMAGENS.md descreve a produção das fotos. Antes de divulgar o site, revise as imagens, os dados de contato e as publicações de exemplo.
