@@ -5,11 +5,14 @@ export const imageUrl = id => '/api/blog?action=image&id=' + encodeURIComponent(
 export function fillPhotos(node, photos) {
   node.classList.add('post-photos');
   node.dataset.columns = photos.length === 1 ? 1 : photos.length % 3 === 0 ? 3 : 2;
+  // Scale the grid once, then size individual photos relative to its widest photo.
+  const widest = photos.length > 1 ? Math.max(...photos.map(photo => photo.width ?? 100)) : 100;
+  node.style.setProperty('--gallery-scale', widest / 100);
   for (const { id, alt, width = 100 } of photos) {
     const img = element('img');
     img.src = imageUrl(id);
     img.alt = alt;
-    img.style.width = width + '%';
+    img.style.width = (100 * width / widest) + '%';
     img.loading = 'lazy';
     node.append(img);
   }

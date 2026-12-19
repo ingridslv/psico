@@ -1,5 +1,7 @@
 :is(.reading .content,#post-content .ql-editor) .post-photos{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.45rem,1vw,.85rem);margin:1.6rem 0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));place-items:center;
+  width:calc(100% * var(--gallery-scale,1));margin:1.6rem auto;
+  gap:calc(clamp(.45rem,1vw,.85rem) * var(--gallery-scale,1));
 }
 :is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="1"]{display:block}
 :is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -18,7 +20,8 @@
   :is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="3"] img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2}
 }
 
-:is(.reading .content,#post-content .ql-editor) .post-photos{place-items:center}
+.post-photos[data-columns="2"] img:nth-child(odd):not(:last-child){justify-self:end}
+.post-photos[data-columns="2"] img:nth-child(even){justify-self:start}
 :is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="1"] img{margin-inline:auto}
 .zoomable{cursor:zoom-in}
 .photo-viewer[open]{

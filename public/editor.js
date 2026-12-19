@@ -51,6 +51,21 @@ export function setupEditor(form) {
   const dialog = document.querySelector('#media-dialog');
   const input = dialog.querySelector('input');
   const list = dialog.querySelector('#media-items');
+  const gallery = dialog.querySelector('#gallery-width');
+  const scale = gallery.querySelector('input');
+  function updateScale() {
+    gallery.hidden = items.length < 2;
+    scale.disabled = busy;
+    scale.value = Math.max(20, ...items.map(item => item.width ?? 100));
+    gallery.querySelector('span').textContent = 'Largura da galeria · ' + scale.value + '%';
+  }
+  scale.oninput = () => {
+    const width = scale.value;
+    for (const slider of list.querySelectorAll('input[type=range]')) {
+      slider.value = width;
+      slider.dispatchEvent(new Event('input'));
+    }
+  };
   const message = dialog.querySelector('[role=status]');
   const insert = dialog.querySelector('#insert-media');
   const cancel = dialog.querySelector('#cancel-media');
@@ -70,6 +85,7 @@ export function setupEditor(form) {
   }
   function render() {
     list.replaceChildren();
+    updateScale();
     items.forEach((item, i) => {
       item.width ??= 100;
       const row = element('div', 'media-row');
@@ -99,7 +115,7 @@ export function setupEditor(form) {
         value.textContent = 'Largura ' + item.width + '%';
         slider.setAttribute('aria-valuetext', item.width + '%');
       }
-      slider.oninput = resize;
+      slider.oninput = () => { resize(); updateScale(); };
       resize();
       label.append(value, slider);
       controls.append(alt, label);

@@ -137,6 +137,8 @@
 #post-content .post-photos:hover{outline:2px solid var(--caramel);outline-offset:3px}
 #media-dialog{width:min(620px,94%);text-align:left;max-height:88svh;padding:clamp(1rem,4vw,2rem)}
 #media-dialog input[type=file]{margin:1rem 0;font-size:.875rem}
+#gallery-width{padding:.8rem 1rem;margin-bottom:.75rem;background:#faf9f8;border-radius:8px}
+#gallery-width input{padding:0;cursor:pointer}
 #media-dialog .actions{margin-top:1rem;flex-wrap:wrap;gap:.75rem}
 #media-dialog p,#writing-status{font-size:.9rem;color:var(--walnut)}
 .media-row{display:flex;align-items:center;gap:.5rem;padding:.65rem 0;border-top:1px solid var(--line)}
