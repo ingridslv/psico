@@ -1,0 +1,34 @@
+:is(.reading .content,#post-content .ql-editor) .post-photos{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.45rem,1vw,.85rem);margin:1.6rem 0;
+}
+:is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="1"]{display:block}
+:is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(.reading .content,#post-content .ql-editor) .post-photos img{
+  margin:0;width:100%;height:auto;max-height:none;border-radius:9px;object-fit:cover;
+}
+:is(.reading .content,#post-content .ql-editor) .post-photos:not([data-columns="1"]) img{aspect-ratio:1}
+:is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="2"] img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2}
+:is(.reading .content,#post-content .ql-editor) :is(h2,h3){font:400 clamp(1.95rem,3vw,2.6rem)/1.14 var(--serif);margin:1em 0 .45em}
+:is(.reading .content,#post-content .ql-editor) h3{font-size:1.75rem}
+:is(.reading .content,#post-content .ql-editor) blockquote{border-left:3px solid var(--caramel);padding-left:1rem;color:var(--walnut);font-style:italic;margin:1.3rem 0}
+.reading .content :is(ol,ul){margin:0 0 1.2rem;padding-left:1.6em;font-size:var(--paragraph-size);line-height:1.7}
+.reading .content span{white-space:pre-wrap}
+@media(max-width:540px){
+  :is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="3"] img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2}
+}
+
+:is(.reading .content,#post-content .ql-editor) .post-photos{place-items:center}
+:is(.reading .content,#post-content .ql-editor) .post-photos[data-columns="1"] img{margin-inline:auto}
+.zoomable{cursor:zoom-in}
+.photo-viewer[open]{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:4rem 2vw 5rem;
+  background:transparent;border:0;box-shadow:none;color:white;overflow:hidden;
+}
+.photo-viewer::backdrop{background:rgba(20,14,10,.95)}
+.photo-viewer img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;margin:0}
+.photo-viewer button{font:400 1.65rem/1 var(--sans);width:44px;height:44px;border-radius:50%;border:1px solid #ffffff80;color:white}
+.photo-viewer button:hover,.photo-viewer button:focus-visible{background:white;color:var(--coffee)}
+.photo-viewer>button{position:absolute;right:1rem;top:.7rem}
+.viewer-controls{position:absolute;bottom:1rem;display:flex;gap:1.25rem;align-items:center;font-size:.9rem}

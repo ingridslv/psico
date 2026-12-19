@@ -1,4 +1,4 @@
-async function prepare(file) {
+export async function prepare(file) {
   if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 10 * 1024 ** 2) {
     throw new Error('Escolha um JPG, PNG ou WebP de até 10 MB.');
   }

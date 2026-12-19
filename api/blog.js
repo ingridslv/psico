@@ -3,10 +3,10 @@ import { database, seedDatabase } from '../lib/db.js';
 
 
 const cookie = 'vida_admin';
-const postColumns = 'id,title,category,excerpt,image,content,featured,status,created_at,published_at';
+const postColumns = 'id,title,category,excerpt,image,content,featured,status,created_at,published_at,rich';
 const coverPath = '/api/blog?action=cover&id=';
 const maxAge = 8 * 60 * 60;
-const methods = { cover: 'GET', posts: 'GET', post: 'GET', subscribe: 'POST', login: 'POST', logout: 'POST', admin: 'GET', save: 'POST', delete: 'POST', about: 'GET', saveAbout: 'POST', categories: 'GET', saveCategory: 'POST', deleteCategory: 'POST' };
+const methods = { uploadImage: 'POST', image: 'GET', cover: 'GET', posts: 'GET', post: 'GET', subscribe: 'POST', login: 'POST', logout: 'POST', admin: 'GET', save: 'POST', delete: 'POST', about: 'GET', saveAbout: 'POST', categories: 'GET', saveCategory: 'POST', deleteCategory: 'POST' };
 
 class RequestError extends Error {
   constructor(status, message) {
@@ -86,6 +86,45 @@ function aboutFields(body) {
   };
 }
 
+function validateImage(data) {
+  if (typeof data !== 'string' || data.length > 2800000 || !data.startsWith('/9j/') ||
+      !/^[a-zA-Z0-9+/]+={0,2}$/.test(data) || Buffer.from(data, 'base64').subarray(-2).toString('hex') !== 'ffd9') {
+    throw new RequestError(400, 'Imagem inválida. Escolha outra imagem.');
+  }
+}
+
+async function formattedContent(ops, query) {
+  if (ops == null) return null;
+  const invalid = new RequestError(400, 'Confira a formatação e as imagens do post.');
+  if (!Array.isArray(ops) || !ops.length || JSON.stringify(ops).length > 300000) throw invalid;
+  const ids = new Set();
+  const clean = ops.map(op => {
+    if (typeof op?.insert === 'string') {
+      const attrs = op.attributes || {};
+      const attributes = {};
+      for (const key of ['bold','italic','underline','blockquote']) if (attrs[key] === true) attributes[key] = true;
+      if ([2,3].includes(attrs.header)) attributes.header = attrs.header;
+      if (['ordered','bullet'].includes(attrs.list)) attributes.list = attrs.list;
+      if (['14px','16px','18px','20px','24px','28px','32px'].includes(attrs.size)) attributes.size = attrs.size;
+      return Object.keys(attributes).length ? { insert: op.insert, attributes } : { insert: op.insert };
+    }
+    const photos = op?.insert?.photos;
+    if (!Array.isArray(photos) || !photos.length || photos.length > 12) throw invalid;
+    return { insert: { photos: photos.map(photo => {
+      if (typeof photo?.id !== 'string' || !/^[a-f0-9-]{36}$/.test(photo.id)) throw invalid;
+      ids.add(photo.id);
+      const width = photo.width ?? 100;
+      if (!Number.isInteger(width) || width < 20 || width > 100) throw invalid;
+      return { id: photo.id, alt: typeof photo.alt === 'string' ? photo.alt.slice(0,200) : '', width };
+    }) } };
+  });
+  if (ids.size) {
+    const found = await query('SELECT id FROM post_images WHERE id=ANY($1::text[])', [[...ids]]);
+    if (found.length !== ids.size) throw invalid;
+  }
+  return clean;
+}
+
 function postFields(body) {
   const title = typeof body.title === 'string' ? body.title.trim() : '';
   const excerpt = typeof body.excerpt === 'string' ? body.excerpt.trim() : '';
@@ -96,11 +135,7 @@ function postFields(body) {
     throw new RequestError(400, 'Confira o título, a categoria, o resumo, o conteúdo e o status.');
   }
   if (body.upload != null) {
-    const data = body.upload;
-    if (typeof data !== 'string' || data.length > 2800000 || !data.startsWith('/9j/') ||
-        !/^[a-zA-Z0-9+/]+={0,2}$/.test(data) || Buffer.from(data, 'base64').subarray(-2).toString('hex') !== 'ffd9') {
-      throw new RequestError(400, 'Capa inválida. Escolha outra imagem.');
-    }
+    validateImage(body.upload);
     image = coverPath + randomUUID();
   } else if (body.id && image.startsWith(coverPath)) {
     image = null; // Preserva a capa já vinculada a este post.
@@ -149,12 +184,32 @@ export default async function handler(req, res) {
     }
 
     if (action === 'login') configured();
-    if (['admin','save','delete','saveAbout','saveCategory','deleteCategory'].includes(action)) {
+    if (['admin','save','delete','saveAbout','saveCategory','deleteCategory','uploadImage'].includes(action)) {
       configured();
       if (!authenticated(req)) throw new RequestError(401, 'Entre para acessar o painel.');
     }
 
     const query = await database();
+    if (action === 'uploadImage') {
+      const { data } = await readBody(req, 2850000);
+      validateImage(data);
+      const id = randomUUID();
+      await query(`DELETE FROM post_images i WHERE created_at < now() - interval '7 days'
+        AND NOT EXISTS (SELECT FROM posts WHERE rich @> jsonb_build_array(jsonb_build_object('insert',
+          jsonb_build_object('photos',jsonb_build_array(jsonb_build_object('id',i.id))))))`);
+      await query('INSERT INTO post_images (id,data) VALUES ($1,$2)', [id, data]);
+      return send(res, 200, { id });
+    }
+    if (action === 'image') {
+      const id = url.searchParams.get('id');
+      const admin = !!process.env.SESSION_SECRET && authenticated(req);
+      const [row] = await query(`SELECT data FROM post_images WHERE id=$1 AND
+        ($2 OR EXISTS (SELECT FROM posts WHERE status='published' AND rich @> $3::jsonb))`,
+        [id, admin, JSON.stringify([{ insert: { photos: [{ id }] } }])]);
+      if (!row) throw new RequestError(404, 'Imagem não encontrada.');
+      res.setHeader('Content-Type', 'image/jpeg');
+      return res.end(Buffer.from(row.data, 'base64'));
+    }
     if (action === 'cover') {
       const [row] = await query('SELECT cover_data, status FROM posts WHERE image=$1 AND cover_data IS NOT NULL',
         [coverPath + url.searchParams.get('id')]);
@@ -208,7 +263,7 @@ export default async function handler(req, res) {
       return send(res, 200, { posts, subscribers, categories: await listCategories() });
     }
 
-    const body = await readBody(req, action === 'save' ? 3100000 : 250000);
+    const body = await readBody(req, action === 'save' ? 4100000 : 250000);
     if (action === 'saveCategory') {
       const title = typeof body.title === 'string' ? body.title.trim().replace(/\s+/g, ' ') : '';
       const description = typeof body.description === 'string' ? body.description.trim() : '';
@@ -243,16 +298,19 @@ export default async function handler(req, res) {
       return send(res, 200, { ok: true });
     }
 
+    const rich = await formattedContent(body.rich, query);
+    if (rich) body.content = rich.map(op => typeof op.insert === 'string' ? op.insert : '\n').join('');
     const fields = postFields(body);
+    const formatted = rich ? JSON.stringify(rich) : null;
     const slug = fields[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 65).replace(/^-|-$/g, '');
     const [saved] = body.id
       ? await query(`UPDATE posts SET title=$1,category=$2,excerpt=$3,image=COALESCE($4::text,image),content=$5,featured=$6,status=$7,
-        cover_data=CASE WHEN $4::text IS NULL THEN cover_data ELSE $9 END,
+        cover_data=CASE WHEN $4::text IS NULL THEN cover_data ELSE $9 END,rich=$10::jsonb,
         published_at=CASE WHEN $7='published' THEN COALESCE(published_at,now()) ELSE NULL END
-        WHERE id=$8 RETURNING id`, [...fields, body.id, body.upload ?? null])
-      : await query(`INSERT INTO posts (title,category,excerpt,image,content,featured,status,id,published_at,cover_data)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,CASE WHEN $7='published' THEN now() END,$9) RETURNING id`,
-      [...fields, `${slug || 'post'}-${randomUUID()}`, body.upload ?? null]);
+        WHERE id=$8 RETURNING id`, [...fields, body.id, body.upload ?? null, formatted])
+      : await query(`INSERT INTO posts (title,category,excerpt,image,content,featured,status,id,published_at,cover_data,rich)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,CASE WHEN $7='published' THEN now() END,$9,$10::jsonb) RETURNING id`,
+      [...fields, `${slug || 'post'}-${randomUUID()}`, body.upload ?? null, formatted]);
     if (!saved) throw new RequestError(404, 'Post não encontrado.');
     return send(res, 200, { id: saved.id });
   } catch (error) {

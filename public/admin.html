@@ -7,7 +7,10 @@
   <link rel="icon" href="/img/lotus-cafe.svg">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/proposta.css">
+  <link rel="stylesheet" href="/vendor/quill/quill.snow.css">
+  <link rel="stylesheet" href="/rich-content.css">
   <link rel="stylesheet" href="/admin.css">
+  <script src="/vendor/quill/quill.js"></script>
   <script type="module" src="/admin.js"></script>
 </head>
 <body class="admin">
@@ -59,7 +62,30 @@
           <small id="cover-info" role="status">JPG, PNG ou WebP de até 10 MB.</small>
           <label>Ou use um link<input name="image" maxlength="500" placeholder="https://… ou /img/…"></label>
         </fieldset>
-        <label>Conteúdo (separe os parágrafos com uma linha em branco)<textarea name="content" rows="10" required maxlength="50000"></textarea></label>
+        <div class="writing">
+          <strong id="content-label">Conteúdo</strong>
+          <div id="format-bar" aria-label="Formatação do post">
+            <select class="ql-header" aria-label="Estilo do texto">
+              <option selected>Parágrafo</option><option value="2">Subtítulo</option><option value="3">Subtítulo menor</option>
+            </select>
+            <select class="ql-size" aria-label="Tamanho da fonte">
+              <option selected>Tamanho</option>
+              <option>14px</option><option>16px</option><option>18px</option><option>20px</option>
+              <option>24px</option><option>28px</option><option>32px</option>
+            </select>
+            <button type="button" class="ql-bold" title="Negrito"></button>
+            <button type="button" class="ql-italic" title="Itálico"></button>
+            <button type="button" class="ql-underline" title="Sublinhado"></button>
+            <button type="button" class="ql-list" value="bullet" title="Lista com marcadores"></button>
+            <button type="button" class="ql-list" value="ordered" title="Lista numerada"></button>
+            <button type="button" class="ql-blockquote" title="Citação"></button>
+            <button type="button" class="ql-clean" title="Limpar formatação"></button>
+            <button type="button" data-media="one">Imagem</button>
+            <button type="button" data-media="many">Galeria</button>
+          </div>
+          <div id="post-content"></div>
+          <small id="writing-status" role="status"></small>
+        </div>
         <label>Status<select name="status"><option value="draft">Rascunho</option><option value="published">Publicado</option></select></label>
         <label class="check"><input name="featured" type="checkbox"> Exibir nos destaques</label>
         <div class="actions"><button class="button" type="submit">Salvar post</button><button class="button outline" id="delete-post" type="button" hidden>Excluir</button></div>
@@ -98,4 +124,16 @@
       </div>
     </form>
   </section>
-</main></body></html>
+</main>
+<dialog id="media-dialog" aria-labelledby="media-title">
+  <h2 id="media-title">Inserir imagens</h2>
+  <p>JPG, PNG ou WebP de até 10 MB por foto.</p>
+  <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Selecionar imagens">
+  <div id="media-items"></div>
+  <p role="status"></p>
+  <div class="actions">
+    <button class="button" id="insert-media">Inserir</button>
+    <button class="button outline" id="cancel-media">Cancelar</button>
+  </div>
+</dialog>
+</body></html>

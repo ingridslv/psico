@@ -3,12 +3,14 @@ import { categoryManager } from './admin-categories.js';
 import { api, element, dateLabel } from './client.js';
 import { cover } from './blog-ui.js';
 import { setupCover } from './admin-cover.js';
+import { setupEditor } from './editor.js';
 import { loadAbout } from './admin-about.js';
 
 const login = document.querySelector('#login');
 const dashboard = document.querySelector('#dashboard');
 const editor = document.querySelector('#editor');
 const picker = setupCover(editor);
+const writing = setupEditor(editor);
 const deleteButton = document.querySelector('#delete-post');
 const status = document.querySelector('#admin-status');
 let editing;
@@ -59,10 +61,11 @@ function edit(post) {
   document.querySelector('#editor-title').textContent = post ? 'Editar post' : 'Novo post';
   deleteButton.hidden = !post;
   if (post) {
-    for (const field of ['title','category','excerpt','content','status']) editor.elements[field].value = post[field];
+    for (const field of ['title','category','excerpt','status']) editor.elements[field].value = post[field];
     editor.elements.featured.checked = post.featured;
   }
   picker.reset(post?.image);
+  writing.reset(post);
 }
 
 async function refresh() {
@@ -131,12 +134,14 @@ document.querySelector('#new-post').addEventListener('click', () => openEditor()
 
 editor.addEventListener('submit', async event => {
   event.preventDefault();
+  const rich = writing.value();
+  if (!rich) return;
   const button = editor.querySelector('[type=submit]');
   const data = Object.fromEntries(new FormData(editor));
   button.disabled = deleteButton.disabled = true;
   try {
     const post = { ...data, id: editing, featured: editor.elements.featured.checked };
-    await api('save', { ...post, ...picker.value() });
+    await api('save', { ...post, rich, ...picker.value() });
     status.textContent = data.status === 'published' ? 'Post publicado.' : 'Rascunho salvo.';
     edit();
     await refresh();

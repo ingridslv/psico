@@ -1,5 +1,7 @@
 import { categories, categoryName, initialCategories } from './categories.js';
 import { api, element } from './client.js';
+import { renderContent } from './rich-content.js';
+import { enableViewer } from './viewer.js';
 import { select, link, icon, publicationDate, cover, articleCard, categoryUrl, initLayout } from './blog-ui.js';
 
 async function otherPosts(id) {
@@ -40,9 +42,7 @@ async function readArticle(page) {
     const { post } = await api('post', undefined, id);
     document.title = post.title + ' | Vida Intencional';
     const body = element('div', 'content');
-    for (const paragraph of post.content.split(/\r?\n[ \t]*\r?\n/)) {
-      body.append(element('p', '', paragraph));
-    }
+    renderContent(body, post);
     page.replaceChildren(
       link(categoryName(post.category), categoryUrl(post.category), 'pill'),
       element('h1', '', post.title),
@@ -52,6 +52,7 @@ async function readArticle(page) {
       body,
       link('Ver todos os posts', '/artigos', 'button outline')
     );
+    enableViewer(page);
   } catch (error) {
     page.replaceChildren(element('h1', '', error.status === 404 ? 'Post não encontrado' : 'Post indisponível'));
   }
