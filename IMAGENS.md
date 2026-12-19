@@ -2,6 +2,10 @@
 
 Imagens ilustrativas geradas com o Imagegen integrado, usando o mockup da raiz como referência visual. A segunda foto da autora usa o retrato gerado como referência. As versões para o site estão em `public/img/`, no formato WebP.
 
+## autora-biblioteca.webp
+
+Capa de `/proposta`. Retrato panorâmico ilustrativo gerado com Imagegen a partir de `autora.webp`. A autora aparece à direita, em uma poltrona clara com um livro no colo, diante de estantes de madeira com luz natural. A área de sombra à esquerda recebe os textos da página. Imagem convertida para WebP em 1962 × 801 px.
+
 ## retrato.webp
 
 Use case: background-extraction, identity-preserve. The input is a full-length website mockup, reference image. Create ONLY the photorealistic cutout of the woman in the first hero at the very top of the reference. Transparent background, portrait 2:3 aspect ratio. Reconstruct her exactly, same attractive approachable smiling adult woman with shoulder-length softly wavy honey brown highlighted hair with darker roots, same pose, head slightly angled, warm brown eyes, subtle natural makeup, warm olive skin with realistic fine skin texture, looking directly at camera with real open smile. Tailored fitted black blazer over plain high scoop black top, black tailored trousers, hands in pants pockets, upper thighs at bottom frame. Clean warm natural flattering portrait lighting. Body front facing with subtle shoulder turn. Crop closely from just above her hair to just below the hips, leave all hair and elbows in frame, body continues off bottom edge. No lettering, no graphic shapes, no backdrop, no shadow. A single high quality human portrait only, authentic professional photo, fine natural detail.

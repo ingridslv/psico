@@ -26,6 +26,8 @@ Execute `npm run check` para conferir a sintaxe do JavaScript principal.
 
 ## Página inicial
 
+Para comparar o visual original em `/` com a versão em marrom e branco, abra `/proposta`. A alternativa usa `public/proposta.html` e `public/proposta.css`. As duas versões compartilham os scripts, o acervo e a lista da newsletter.
+
 A página é composta de HTML, CSS e módulos JavaScript. Os estilos seguem a largura de conteúdo de 1.140 px e os pontos de adaptação de 1.024 e 767 px da referência Sanare. As fontes são locais, em public/fonts. O mockup original da raiz serve apenas para consulta.
 
 Os destaques ficam em /#artigos. A página /artigos lista todos os textos publicados, inclusive os que não são destaques. A busca consulta título, resumo, categoria e conteúdo. Os parâmetros q, categoria, tempo e ordem permitem compartilhar uma seleção, por exemplo /artigos?categoria=bem-estar&tempo=curta. Os endereços antigos do acervo redirecionam para a nova página.

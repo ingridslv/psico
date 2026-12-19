@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reflexões e ideias práticas sobre bem-estar, carreira e desenvolvimento pessoal para uma vida mais leve e intencional.">
+  <title>Vida Intencional Blog | Proposta</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/lotus-cafe.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-italic.woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/proposta.css">
+  <script type="module" src="/blog.js"></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="Vida Intencional Blog"><img src="/img/lotus-cafe.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
+    <button id="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu de navegação"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#menu"/></svg><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button>
+    <nav id="nav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="/artigos">Artigos</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#artigos">Destaques</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="button header-cta" data-subscribe><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg><span>Assine a Newsletter</span></button>
+  </div>
+</header>
+<main id="principal">
+  <section class="cover">
+    <img class="cover-photo" src="/img/autora-biblioteca.webp" width="1962" height="801" alt="" fetchpriority="high">
+    <div class="wrap">
+      <div class="cover-copy">
+        <p class="eyebrow">Bem-vinda ao blog</p>
+        <h1>Uma vida mais<br>leve e <em>intencional</em></h1>
+        <p>Reflexões e ideias práticas para viver com mais equilíbrio, clareza e propósito.</p>
+        <div class="actions">
+          <a class="button" href="/artigos">Ler artigos <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+          <a class="button outline" href="#sobre">Sobre mim <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#down"/></svg></a>
+        </div>
+        <div class="hero-topics">
+          <a href="/artigos?categoria=bem-estar"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#lotus"/></svg>Bem-estar</a>
+          <a href="/artigos?categoria=estilo-de-vida"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#heart"/></svg>Estilo de Vida</a>
+          <a href="/artigos?categoria=produtividade"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#check"/></svg>Produtividade</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap about" id="sobre">
+    <div class="collage" aria-hidden="true">
+      <img src="/img/autora.webp" alt="" loading="lazy">
+      <img src="/img/diario.webp" alt="" loading="lazy">
+      <img src="/img/vale.webp" alt="" loading="lazy">
+    </div>
+    <div>
+      <span class="pill">Sobre o blog</span>
+      <h2>Uma jornada de <em>conteúdo e inspiração</em></h2>
+      <p>Aqui compartilho ideias, reflexões e orientações práticas para<br class="about-break"> te ajudar a viver com mais equilíbrio, clareza e propósito. Muitos textos nascem de perguntas que também me faço. Como encontrar tempo para descansar em uma semana cheia? Como saber se é hora de mudar de carreira?</p>
+      <p>Meu convite é que você leve uma ideia de cada leitura para o seu dia a dia. Experimente no seu ritmo, adapte o que precisar e descubra o que faz sentido para você.</p>
+      <a class="button" href="#processo">Conheça mais <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section id="categorias" class="topic-banner">
+    <div class="section-title wrap">
+      <span class="pill">Editorias do blog</span>
+      <h2>Temas em <em>Foco</em></h2>
+      <p>Conheça os temas que guiam nossas conversas por aqui, com artigos, séries e reflexões especiais.</p>
+    </div>
+    <div class="topic-grid wrap" id="topics"></div>
+  </section>
+
+  <section id="artigos" class="featured" tabindex="-1">
+    <div class="section-title wrap">
+      <span class="pill">Em destaque no blog</span>
+      <h2>Artigos em <em>Destaque</em></h2>
+      <p>Uma seleção de conteúdos para inspirar, informar e ajudar você a viver de forma mais leve e intencional.</p>
+    </div>
+    <div class="wrap articles-wrap">
+      <div id="article-list" class="article-grid" aria-live="polite"><p>Carregando artigos…</p></div>
+      <div class="actions center">
+        <a class="button outline" href="/artigos">Ver todos os artigos <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="process section" id="processo">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="pill">Nosso processo</span>
+        <h2>Como nasce <em>cada artigo</em></h2>
+        <p>Cada texto começa com uma pergunta do dia a dia. Veja como ela se transforma em uma leitura para você.</p>
+      </div>
+      <ol class="process-grid">
+        <li><span class="pill">Passo 1</span><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg><h3>Pesquisa</h3><p>Estudo o tema, comparo referências e seleciono fontes confiáveis para o artigo.</p></li>
+        <li><span class="pill">Passo 2</span><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg><h3>Vivência</h3><p>Busco exemplos na minha rotina e em conversas que trazem outras perspectivas.</p></li>
+        <li><span class="pill">Passo 3</span><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg><h3>Escrita</h3><p>Reúno as descobertas em um texto claro, com ideias que você pode experimentar.</p></li>
+        <li><span class="pill">Passo 4</span><h3>Compartilhamento</h3><p>Publico o artigo no blog e recebo suas sugestões para as próximas leituras.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section faq wrap" id="duvidas">
+    <div class="section-title">
+      <span class="pill">Tire suas dúvidas</span>
+      <h2>Perguntas <em>Frequentes</em></h2>
+      <p>Saiba mais sobre o blog, os conteúdos e a nossa newsletter.</p>
+    </div>
+    <details name="faq"><summary>Sobre o que é o blog Vida Intencional?</summary><p>Aqui você encontra reflexões e ideias para cuidar do seu bem-estar, organizar o trabalho e fazer escolhas mais conscientes no dia a dia.</p></details>
+    <details name="faq"><summary>Com que frequência são publicados novos artigos?</summary><p>Os artigos são publicados assim que ficam prontos. A página do <a href="/artigos">blog</a> mostra primeiro as leituras mais recentes.</p></details>
+    <details name="faq"><summary>Como posso receber as novidades do blog?</summary><p>Use o botão <button data-subscribe>Assinar Newsletter</button> e cadastre seu e-mail na lista.</p></details>
+    <details name="faq"><summary>Os conteúdos têm algum custo?</summary><p>Todos os artigos do Vida Intencional são gratuitos e você pode ler sem se cadastrar.</p></details>
+    <details name="faq"><summary>Posso sugerir temas para próximos artigos?</summary><p>Sim! Envie sua sugestão para <a href="mailto:contato@vidaintencional.com.br">contato@vidaintencional.com.br</a>.</p></details>
+  </section>
+
+  <section id="newsletter" class="newsletter">
+    <div class="wrap newsletter-inner">
+      <h2><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>Fique por dentro<br>das novidades</h2>
+      <p>Receba novos artigos, dicas exclusivas e conteúdos especiais no seu e-mail.</p>
+      <button class="button light" data-subscribe>Assinar Newsletter <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+    </div>
+  </section>
+  <div class="photo-strip" aria-hidden="true">
+    <img src="/img/cafe.webp" alt="" loading="lazy">
+    <img src="/img/trilha.webp" alt="" loading="lazy">
+    <img src="/img/flores.webp" alt="" loading="lazy">
+    <img src="/img/diario.webp" alt="" loading="lazy">
+    <img src="/img/vale.webp" alt="" loading="lazy">
+    <img src="/img/respiro.webp" alt="" loading="lazy">
+  </div>
+</main>
+<footer id="contato">
+  <div class="wrap footer-inner">
+    <div><a class="brand" href="#inicio" aria-label="Vida Intencional Blog"><img src="/img/lotus-cafe.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
+      <p>Reflexões, ideias e orientações práticas para uma vida mais leve, equilibrada e com propósito.</p>
+    </div>
+    <div><strong>Links rápidos</strong>
+      <a href="#inicio">Início</a>
+      <a href="/artigos">Artigos</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#artigos">Destaques</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <div id="footer-categories"><strong>Categorias</strong></div>
+    <div><strong>Contato</strong>
+      <a class="email" href="mailto:contato@vidaintencional.com.br"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>contato@vidaintencional.com.br</a>
+      <a href="#duvidas">Perguntas frequentes</a>
+      <a href="/admin">Painel editorial</a>
+    </div>
+  </div>
+  <div class="copyright">© <span id="year"></span> Vida Intencional. Todos os direitos reservados.</div>
+</footer>
+<dialog id="signup" aria-labelledby="signup-title">
+  <form method="dialog"><button aria-label="Fechar" class="close"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button></form>
+  <img src="/img/lotus-cafe.svg" alt="" width="48" height="43">
+  <h2 id="signup-title">Assine a <em>newsletter</em></h2>
+  <p>Cadastre seu e-mail para receber as novidades do Vida Intencional.</p>
+  <form id="subscribe">
+    <label class="sr-only" for="email">Seu e-mail</label>
+    <input type="email" id="email" name="email" placeholder="Seu e-mail" autocomplete="email" required maxlength="254">
+    <button class="button" type="submit">Assinar Newsletter <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+    <p role="status" id="subscribe-status"></p>
+  </form>
+</dialog>
+</body>
+</html>

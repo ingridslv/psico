@@ -29,7 +29,11 @@ createServer(async (req, res) => {
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (path === '/api/blog') return await handler(req, res);
-    const routes = new Map([['/', '/index.html'], ['/admin', '/admin.html'], ['/artigos', '/artigos.html'], ['/artigos/', '/artigos.html']]);
+    const routes = new Map([
+      ['/', '/index.html'], ['/admin', '/admin.html'],
+      ['/artigos', '/artigos.html'], ['/artigos/', '/artigos.html'],
+      ['/proposta', '/proposta.html'], ['/proposta/', '/proposta.html']
+    ]);
     const file = routes.get(path) ?? (/^\/artigos\/[^/]+$/.test(path) ? '/artigo.html' : path);
     const target = resolve(root, '.' + file);
     if (!target.startsWith(root + sep)) throw new Error();
