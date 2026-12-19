@@ -73,11 +73,11 @@ function updateMenu() {
   }
 }
 
+initLayout();
 const articlePage = select('#article-page');
 if (articlePage) {
   await readArticle(articlePage);
 } else {
-  initLayout();
   renderTopics();
   window.addEventListener('hashchange', updateMenu);
   updateMenu();

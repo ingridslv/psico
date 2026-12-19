@@ -26,7 +26,7 @@ Execute `npm run check` para conferir a sintaxe do JavaScript principal.
 
 ## Página inicial
 
-Para comparar o visual original em `/` com a versão em marrom e branco, abra `/proposta`. A alternativa usa `public/proposta.html` e `public/proposta.css`. As duas versões compartilham os scripts, o acervo e a lista da newsletter.
+A página inicial em `/`, o acervo e os artigos usam o tema marrom e branco de `public/proposta.css`. O endereço anterior `/proposta` redireciona para a página inicial.
 
 A página é composta de HTML, CSS e módulos JavaScript. Os estilos seguem a largura de conteúdo de 1.140 px e os pontos de adaptação de 1.024 e 767 px da referência Sanare. As fontes são locais, em public/fonts. O mockup original da raiz serve apenas para consulta.
 

@@ -27,12 +27,15 @@ const root = resolve('public');
 const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript; charset=utf-8', '.jpg':'image/jpeg', '.png':'image/png', '.webp':'image/webp', '.woff2':'font/woff2', '.svg':'image/svg+xml' };
 createServer(async (req, res) => {
   try {
-    const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    const url = new URL(req.url, 'http://localhost');
+    const path = decodeURIComponent(url.pathname);
+    if (/^\/proposta(?:\.html|\/)?$/.test(path)) {
+      return res.writeHead(308, { Location: '/' + url.search }).end();
+    }
     if (path === '/api/blog') return await handler(req, res);
     const routes = new Map([
       ['/', '/index.html'], ['/admin', '/admin.html'],
-      ['/artigos', '/artigos.html'], ['/artigos/', '/artigos.html'],
-      ['/proposta', '/proposta.html'], ['/proposta/', '/proposta.html']
+      ['/artigos', '/artigos.html'], ['/artigos/', '/artigos.html']
     ]);
     const file = routes.get(path) ?? (/^\/artigos\/[^/]+$/.test(path) ? '/artigo.html' : path);
     const target = resolve(root, '.' + file);

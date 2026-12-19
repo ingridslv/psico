@@ -1,4 +1,4 @@
-/* Somente a página alternativa carrega esta folha, depois de styles.css. */
+/* Tema compartilhado pela página inicial, pelo acervo e pela leitura. */
 @font-face{font-family:"Instrument Serif";src:url("/fonts/instrument-serif.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url("/fonts/instrument-serif-italic.woff2") format("woff2");font-style:italic;font-display:swap}
 
@@ -85,7 +85,12 @@ nav a::after{height:1px}
 
 /* Editorias e destaques */
 .topic-banner,.featured,.process,.faq{padding-block:var(--section-gap)}
-.topic-banner{background:var(--coffee)}
+.topic-banner{
+  background-color:var(--coffee);
+  background-image:linear-gradient(180deg,#261b12df,#261b12ed),url("/img/escritorio-nogueira.webp");
+  background-position:center,65% center;
+  background-size:cover;
+}
 .topic-banner .pill,.process .pill,.topic-banner em,.process .section-title em{color:var(--sand)}
 .topic-banner h2,.topic-banner p,.process-grid p{text-shadow:none}
 .topic-banner p,.process .section-title p{color:#f4ebe2}
@@ -96,8 +101,8 @@ nav a::after{height:1px}
 }
 .topic:hover{background:#644832;transform:translateY(-2px);box-shadow:none}
 .topic img{border-radius:0;aspect-ratio:1.3}
-.topic strong{color:white;font-size:clamp(1.65rem,2vw,2rem);margin-bottom:.25em}
-.topic span{color:#f1e7db;line-height:1.5;padding-block:1.2rem;font-size:.92rem}
+.topic strong{color:white;font-size:clamp(1.275rem,calc(1.65vw - 2px),1.525rem);margin-bottom:.25em}
+.topic span{color:#f1e7db;line-height:1.5;padding-block:1.2rem;font-size:1.0625rem}
 .topic .icon{align-self:center;color:var(--sand);width:1.45rem;margin:0 1.25rem 0 0}
 .articles-wrap{max-width:1140px}
 .article-grid{gap:clamp(1.5rem,2.5vw,2.5rem)}
@@ -108,13 +113,23 @@ nav a::after{height:1px}
 .article:hover img{filter:brightness(.9)}
 .article-body{--paragraph-size:1rem;padding:1.6rem 0 0}
 .article-body .pill{font-size:.69rem}
-.article h3{font-size:clamp(1.5625rem,1.9vw,1.8125rem);line-height:1.14;margin:.35em 0;max-width:13em;text-wrap:balance}
+.article h3{font-size:calc(clamp(1.5625rem,1.9vw,1.8125rem) - 3px);line-height:1.14;margin:.35em 0;max-width:100%}
 .article .meta{border-bottom:1px solid var(--line);gap:.7rem}
 .meta time .icon,.read .icon{color:var(--caramel)}
 .read,.article:hover .read{background:none;padding:1.1rem 0 .4rem;justify-content:space-between;color:var(--walnut)}
 .read .icon{transition:transform .2s}
 .article:hover .read .icon{transform:translateX(-4px)}
 .center{margin-top:2.8rem}
+
+/* Leitura */
+.article-page .site-header{border-bottom:1px solid var(--line)}
+#back-to-articles{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:600;color:var(--walnut);margin-bottom:2.25rem}
+#back-to-articles .icon{transform:rotate(180deg)}
+#back-to-articles:hover,.reading .pill:hover{text-decoration:underline;text-underline-offset:.25em}
+.reading h1{font-size:clamp(2.4rem,4.5vw,3.8rem);line-height:1.08;text-wrap:balance}
+.reading .meta + p{color:var(--muted);line-height:1.65}
+.reading img{border-radius:12px;margin-block:2rem}
+.reading .button{margin-top:1rem}
 
 /* Processo e perguntas */
 .process{
@@ -141,9 +156,9 @@ summary{font-weight:550}
 details p{line-height:1.65}
 
 /* Inscrição e rodapé */
-.newsletter{background:#805e46;padding-block:clamp(3rem,5vw,5rem)}
+.newsletter{background:#805e46;padding-block:clamp(1.75rem,2.5vw,2.5rem)}
 .newsletter-inner{max-width:1100px}
-.newsletter h2{font:400 clamp(1.8rem,2.6vw,2.55rem)/1 var(--serif);letter-spacing:-.018em;gap:.6em}
+.newsletter h2{font:400 clamp(1.45rem,1.85vw,1.85rem)/1 var(--serif);letter-spacing:-.018em;gap:.6em}
 .newsletter h2 .icon{width:1.1em;height:1.1em;stroke-width:1}
 .newsletter p{border-color:#e4c5ab80}
 .newsletter .light:not(:hover,:focus-visible){background:white;color:var(--walnut)}
@@ -191,7 +206,7 @@ dialog h2{font-size:2.7rem}
   .topic .icon{display:none}
   .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}
   .newsletter-inner{gap:1.5rem}
-  .newsletter h2{font-size:1.8rem}
+  .newsletter h2{font-size:1.45rem}
   .newsletter .button{padding-inline:1rem;font-size:.84rem}
   .footer-inner{--paragraph-size:1.125rem}
   .footer-inner>div{font-size:.9375rem}
@@ -200,6 +215,7 @@ dialog h2{font-size:2.7rem}
   .copyright{font-size:.875rem}
 }
 @media(max-width:767px){
+  .topic-banner{background-position:center,75% center}
   .brand{font-size:clamp(1.55rem,6vw,1.95rem)}
   .header-cta{padding:.65rem;min-width:40px;min-height:40px}
   .cover{--photo-height:min(88vw,425px)}
@@ -226,8 +242,8 @@ dialog h2{font-size:2.7rem}
   .about p{line-height:1.55}
   .topic-grid{gap:.85rem}
   .topic{grid-template-columns:30% 1fr;gap:.9rem;padding-right:.8rem}
-  .topic strong{font-size:clamp(1.35rem,5.4vw,1.6rem)}
-  .topic span{font-size:.86rem;padding-block:.95rem}
+  .topic strong{font-size:clamp(1.075rem,calc(4.8vw - 2px),1.275rem)}
+  .topic span{font-size:1rem;padding-block:.95rem}
   .topic img{aspect-ratio:auto}
   .article-grid{gap:2.5rem}
   .article-body{padding-top:1.25rem}
@@ -237,7 +253,7 @@ dialog h2{font-size:2.7rem}
   .faq .section-title{margin-bottom:1.8rem}
   details{padding:1rem}
   .newsletter-inner{gap:1.2rem}
-  .newsletter h2{font-size:2.075rem}
+  .newsletter h2{font-size:1.5rem}
   .newsletter p{max-width:360px}
   footer{padding-top:3rem}
   .footer-inner .brand{font-size:1.9rem}

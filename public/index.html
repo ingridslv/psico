@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Reflexões e ideias práticas sobre bem-estar, carreira e desenvolvimento pessoal para uma vida mais leve e intencional.">
   <title>Vida Intencional Blog</title>
-  <link rel="icon" href="/img/lotus.svg">
+  <link rel="icon" href="/img/lotus-cafe.svg">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/allura.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/lora.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-italic.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/proposta.css">
   <script type="module" src="/blog.js"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#principal">Ir para o conteúdo</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Vida Intencional Blog"><img src="/img/lotus.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
+    <a class="brand" href="#inicio" aria-label="Vida Intencional Blog"><img src="/img/lotus-cafe.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
     <button id="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu de navegação"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#menu"/></svg><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button>
     <nav id="nav" aria-label="Navegação principal">
       <a href="#inicio">Início</a>
@@ -30,9 +31,10 @@
   </div>
 </header>
 <main id="principal">
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
+  <section class="cover">
+    <img class="cover-photo" src="/img/autora-biblioteca.webp" width="1962" height="801" alt="" fetchpriority="high">
+    <div class="wrap">
+      <div class="cover-copy">
         <p class="eyebrow">Bem-vinda ao blog</p>
         <h1>Uma vida mais<br>leve e <em>intencional</em></h1>
         <p>Reflexões e ideias práticas para viver com mais equilíbrio, clareza e propósito.</p>
@@ -45,9 +47,6 @@
           <a href="/artigos?categoria=estilo-de-vida"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#heart"/></svg>Estilo de Vida</a>
           <a href="/artigos?categoria=produtividade"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#check"/></svg>Produtividade</a>
         </div>
-      </div>
-      <div class="portrait" aria-hidden="true">
-        <img src="/img/retrato.webp" width="880" height="1320" alt="" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -137,7 +136,7 @@
 </main>
 <footer id="contato">
   <div class="wrap footer-inner">
-    <div><a class="brand" href="/" aria-label="Vida Intencional Blog"><img src="/img/lotus.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
+    <div><a class="brand" href="#inicio" aria-label="Vida Intencional Blog"><img src="/img/lotus-cafe.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
       <p>Reflexões, ideias e orientações práticas para uma vida mais leve, equilibrada e com propósito.</p>
     </div>
     <div><strong>Links rápidos</strong>
@@ -159,7 +158,7 @@
 </footer>
 <dialog id="signup" aria-labelledby="signup-title">
   <form method="dialog"><button aria-label="Fechar" class="close"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button></form>
-  <img src="/img/lotus.svg" alt="" width="48" height="43">
+  <img src="/img/lotus-cafe.svg" alt="" width="48" height="43">
   <h2 id="signup-title">Assine a <em>newsletter</em></h2>
   <p>Cadastre seu e-mail para receber as novidades do Vida Intencional.</p>
   <form id="subscribe">

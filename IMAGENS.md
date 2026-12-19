@@ -4,7 +4,7 @@ Imagens ilustrativas geradas com o Imagegen integrado, usando o mockup da raiz c
 
 ## autora-biblioteca.webp
 
-Capa de `/proposta`. Retrato panorâmico ilustrativo gerado com Imagegen a partir de `autora.webp`. A autora aparece à direita, em uma poltrona clara com um livro no colo, diante de estantes de madeira com luz natural. A área de sombra à esquerda recebe os textos da página. Imagem convertida para WebP em 1962 × 801 px.
+Capa da página inicial. Retrato panorâmico ilustrativo gerado com Imagegen a partir de `autora.webp`. A autora aparece à direita, em uma poltrona clara com um livro no colo, diante de estantes de madeira com luz natural. A área de sombra à esquerda recebe os textos da página. Imagem convertida para WebP em 1962 × 801 px.
 
 ## retrato.webp
 

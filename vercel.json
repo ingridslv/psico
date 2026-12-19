@@ -2,5 +2,6 @@
   "framework": null,
   "outputDirectory": "public",
   "cleanUrls": true,
+  "redirects": [{ "source": "/proposta", "destination": "/", "permanent": true }],
   "rewrites": [{ "source": "/artigos/:slug", "destination": "/artigo" }]
 }

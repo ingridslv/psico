@@ -4,14 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Artigo | Vida Intencional</title>
-  <link rel="icon" href="/img/lotus.svg">
+  <link rel="icon" href="/img/lotus-cafe.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-italic.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/proposta.css">
   <script type="module" src="/blog.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap header-inner"><a class="brand" href="/" aria-label="Vida Intencional Blog"><img src="/img/lotus.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a><a href="/artigos" id="back-to-articles" class="button outline">Voltar aos artigos</a></div>
-  </header>
-  <main id="article-page" class="reading wrap"><p role="status">Carregando artigo…</p></main>
+<body class="article-page">
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Vida Intencional Blog"><img src="/img/lotus-cafe.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
+    <button id="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu de navegação"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#menu"/></svg><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button>
+    <nav id="nav" aria-label="Navegação principal">
+      <a href="/">Início</a>
+      <a href="/artigos" aria-current="location">Artigos</a>
+      <a href="/#categorias">Categorias</a>
+      <a href="/#sobre">Sobre</a>
+      <a href="/#artigos">Destaques</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="button header-cta" data-subscribe><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg><span>Assine a Newsletter</span></button>
+  </div>
+</header>
+<main id="principal">
+  <div class="reading wrap">
+    <a href="/artigos" id="back-to-articles"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg>Voltar aos artigos</a>
+    <article id="article-page"><p role="status">Carregando artigo…</p></article>
+  </div>
+  <section id="newsletter" class="newsletter">
+    <div class="wrap newsletter-inner">
+      <h2><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>Fique por dentro<br>das novidades</h2>
+      <p>Receba novos artigos, dicas exclusivas e conteúdos especiais no seu e-mail.</p>
+      <button class="button light" data-subscribe>Assinar Newsletter <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+    </div>
+  </section>
+  <div class="photo-strip" aria-hidden="true">
+    <img src="/img/cafe.webp" alt="" loading="lazy">
+    <img src="/img/trilha.webp" alt="" loading="lazy">
+    <img src="/img/flores.webp" alt="" loading="lazy">
+    <img src="/img/diario.webp" alt="" loading="lazy">
+    <img src="/img/vale.webp" alt="" loading="lazy">
+    <img src="/img/respiro.webp" alt="" loading="lazy">
+  </div>
+</main>
+<footer id="contato">
+  <div class="wrap footer-inner">
+    <div><a class="brand" href="/" aria-label="Vida Intencional Blog"><img src="/img/lotus-cafe.svg" alt="" width="52" height="48"><span>Vida Intencional<small>BLOG</small></span></a>
+      <p>Reflexões, ideias e orientações práticas para uma vida mais leve, equilibrada e com propósito.</p>
+    </div>
+    <div><strong>Links rápidos</strong>
+      <a href="/">Início</a>
+      <a href="/artigos">Artigos</a>
+      <a href="/#categorias">Categorias</a>
+      <a href="/#sobre">Sobre</a>
+      <a href="/#artigos">Destaques</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <div id="footer-categories"><strong>Categorias</strong></div>
+    <div><strong>Contato</strong>
+      <a class="email" href="mailto:contato@vidaintencional.com.br"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>contato@vidaintencional.com.br</a>
+      <a href="/#duvidas">Perguntas frequentes</a>
+      <a href="/admin">Painel editorial</a>
+    </div>
+  </div>
+  <div class="copyright">© <span id="year"></span> Vida Intencional. Todos os direitos reservados.</div>
+</footer>
+<dialog id="signup" aria-labelledby="signup-title">
+  <form method="dialog"><button aria-label="Fechar" class="close"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#x"/></svg></button></form>
+  <img src="/img/lotus-cafe.svg" alt="" width="48" height="43">
+  <h2 id="signup-title">Assine a <em>newsletter</em></h2>
+  <p>Cadastre seu e-mail para receber as novidades do Vida Intencional.</p>
+  <form id="subscribe">
+    <label class="sr-only" for="email">Seu e-mail</label>
+    <input type="email" id="email" name="email" placeholder="Seu e-mail" autocomplete="email" required maxlength="254">
+    <button class="button" type="submit">Assinar Newsletter <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#arrow"/></svg></button>
+    <p role="status" id="subscribe-status"></p>
+  </form>
+</dialog>
 </body>
 </html>
